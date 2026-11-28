@@ -1,939 +1,2015 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>श्री गौ सेवा परिवार | Shri Gau Seva Parivar</title>
+  <meta name="description" content="गौ सेवा ही सच्ची ईश्वर सेवा है। निराश्रित, बीमार और वृद्ध गौमाताओं के लिए चारा, चिकित्सा और सुरक्षित आश्रय।" />
+
+  <!-- Google Fonts: Devanagari & Serif/Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF6EE',
+              200: '#F2E9D8',
+              300: '#E5D5B7',
+            },
+            maroon: {
+              700: '#9E2A2B',
+              800: '#8B261D',
+              900: '#5E1812',
+            },
+            saffron: {
+              500: '#E09F3E',
+              600: '#D97706',
+              700: '#B45309',
+            },
+            forest: {
+              600: '#2D6A4F',
+              700: '#1B4332',
+            }
+          },
+          fontFamily: {
+            hindi: ['"Noto Sans Devanagari"', '"Inter"', 'sans-serif'],
+            serifHindi: ['"Tiro Devanagari Hindi"', '"Playfair Display"', 'serif'],
+            sans: ['"Inter"', '"Noto Sans Devanagari"', 'sans-serif'],
+          },
+          animation: {
+            'spin-slow': 'spin 28s linear infinite',
+            'marquee': 'marquee 28s linear infinite',
+            'float': 'float 5s ease-in-out infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --bg: #fcfaf5;
-      --surface: #ffffff;
-      --surface-warm: #f7f1e3;
-      --ink: #241b12;
-      --muted: #675848;
-      --accent: #b85d19;
-      --accent-dark: #8e420b;
-      --gold: #d99b26;
-      --border: #e8dcc8;
-      --shadow: 0 12px 32px rgba(56, 36, 12, 0.08);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
+      background-color: #FDFBF7;
+      color: #291D18;
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      overflow-x: hidden;
     }
 
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(252, 250, 245, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      min-height: 70px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-    .om-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f6dfb2, #e5a93c);
-      color: #6b2d06;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 1.2rem;
-      border: 1px solid #d49b35;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 0.95rem;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .nav-links a:hover { color: var(--accent); }
-
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      background: var(--surface);
-    }
-    .lang-btn {
-      border: 0;
-      background: transparent;
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--muted);
-    }
-    .lang-btn.active { background: var(--accent); color: #fff; }
-
-    .btn-donate-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-      box-shadow: 0 6px 18px rgba(184, 93, 25, 0.25);
+    /* Subtle Sacred Sun-Ray Background Pattern */
+    .sunray-bg {
+      background-image: radial-gradient(circle at 50% 0%, rgba(224, 159, 62, 0.14) 0%, rgba(253, 251, 247, 0) 68%);
     }
 
-    /* Hero with Sun Rays */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 56px 0 48px;
-      background:
-        radial-gradient(circle at 75% 20%, rgba(235, 178, 58, 0.22), transparent 48%),
-        linear-gradient(180deg, #fbf5e8 0%, var(--bg) 100%);
-      border-bottom: 1px solid var(--border);
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
     }
-    .sun-rays {
-      position: absolute;
-      right: -120px;
-      top: -120px;
-      width: 460px;
-      height: 460px;
-      border-radius: 50%;
-      background: repeating-conic-gradient(
-        from 0deg,
-        rgba(217, 155, 38, 0.14) 0deg 8deg,
-        transparent 8deg 24deg
-      );
-      pointer-events: none;
+    ::-webkit-scrollbar-track {
+      background: #FAF6EE;
     }
-    .hero-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
-      align-items: center;
+    ::-webkit-scrollbar-thumb {
+      background: #D6C3A5;
+      border-radius: 9999px;
     }
-    .tag {
-      display: inline-block;
-      background: #f5e6c8;
-      color: var(--accent-dark);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.22; margin-bottom: 14px; }
-    h1 span { color: var(--accent); }
-    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 22px; max-width: 600px; }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      padding: 12px 22px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      padding: 12px 20px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 700;
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8B261D;
     }
 
-    .shlok-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-    .shlok-sanskrit { font-size: 1.55rem; font-weight: 700; color: var(--accent-dark); margin-bottom: 8px; }
-    .shlok-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-    .stat-num { font-weight: 700; font-size: 1.15rem; color: var(--accent); }
-    .stat-lbl { font-size: 0.8rem; color: var(--muted); }
-
-    section { padding: 60px 0; }
-    .sec-head { margin-bottom: 28px; }
-    .sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); margin-bottom: 6px; }
-    .sec-head p { color: var(--muted); }
-
-    /* 01 Sankalp */
-    .sankalp-box {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 28px;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-    .sankalp-img-wrap { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; background: #efe6d5; }
-    .sankalp-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cond-badge {
-      display: inline-block;
-      background: #fff2db;
-      color: var(--accent-dark);
-      border: 1px solid #e7c68d;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    /* Panch Seva */
-    .panch-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
-    }
-    .panch-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .panch-card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--accent-dark); }
-    .panch-card p { font-size: 0.9rem; color: var(--muted); }
-
-    /* Gallery (12 Photos with Sevaks, Prakash & Condition) */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 20px;
-    }
-    .photo-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 6px 18px rgba(56, 36, 12, 0.05);
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-    .photo-card:hover { transform: translateY(-3px); }
-    .photo-thumb { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #efe6d5; }
-    .photo-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .photo-title { font-weight: 700; font-size: 1rem; color: var(--ink); }
-    .photo-desc { font-size: 0.88rem; color: var(--muted); }
-
-    /* Donate Section */
-    .donate-box {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 28px;
-      background: var(--surface-warm);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
-      align-items: center;
-    }
-    .amt-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
-    .amt-btn {
-      padding: 9px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .amt-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .qr-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      text-align: center;
-    }
-    .qr-panel img {
-      width: 190px;
-      height: 190px;
-      object-fit: contain;
-      margin: 0 auto 12px;
-      display: block;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      padding: 6px;
-      background: #fff;
-    }
-    .upi-chip {
-      display: inline-block;
-      background: #fdf4e4;
-      border: 1px dashed var(--accent);
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      color: var(--accent-dark);
-      margin-top: 6px;
-      word-break: break-all;
-    }
-
-    /* Contact & Footer */
-    .contact-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .contact-card a { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
-
-    footer {
-      background: #221911;
-      color: #f3eadc;
-      padding: 36px 0 24px;
-      margin-top: 40px;
-    }
-    .foot-bottom {
-      border-top: 1px solid rgba(255,255,255,0.14);
-      margin-top: 22px;
-      padding-top: 16px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.88rem;
-      color: #d7c9b6;
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 18px;
-    }
-    .lightbox.open { display: flex; }
-    .lb-card {
-      background: var(--surface);
-      max-width: 680px;
-      width: 100%;
-      border-radius: 18px;
-      overflow: hidden;
-    }
-    .lb-card img { width: 100%; max-height: 420px; object-fit: cover; display: block; }
-    .lb-body { padding: 18px; position: relative; }
-    .lb-close {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      border: 0;
-      background: #f1e6d4;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    @media (max-width: 820px) {
-      .hero-grid, .sankalp-box, .donate-box { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+    /* Pause marquee on hover */
+    .marquee-wrapper:hover .animate-marquee {
+      animation-play-state: paused;
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="container nav-wrap">
-      <a href="#" class="brand">
-        <span class="om-badge">ॐ</span>
-        <span id="brandName">श्री गौ सेवा परिवार</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#sankalp" data-i18n="navSankalp">01 संकल्प</a>
-        <a href="#gallery" data-i18n="navGallery">गौशाला झलक</a>
-        <a href="#donate" data-i18n="navDonate">दान</a>
-        <a href="#contact" data-i18n="navContact">संपर्क</a>
-      </nav>
-      <div class="nav-actions">
-        <div class="lang-switch">
-          <button type="button" class="lang-btn active" id="btnHi" onclick="setLang('hi')">हिं</button>
-          <button type="button" class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+<body class="antialiased selection:bg-saffron-500/20 selection:text-maroon-900">
+
+  <!-- Toast Notification Box (Replaces alert) -->
+  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-3">
+    <div class="bg-maroon-900 text-cream-50 px-5 py-3 rounded-full shadow-xl border border-saffron-500/40 flex items-center gap-2.5 text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-saffron-500 animate-ping"></span>
+      <span id="toast-message">संदेश कॉपी हो गया है</span>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- STICKY TOP NAVIGATION BAR                                 -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-300/70 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      
+      <!-- Left: Sacred Circular Seal + Brand Name -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0">
+          <!-- Rotating Circular Text Seal -->
+          <svg viewBox="0 0 120 120" class="w-full h-full animate-spin-slow text-maroon-800/80">
+            <defs>
+              <path id="sealCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+            </defs>
+            <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.5"/>
+            <text font-size="9.2" font-weight="600" letter-spacing="2.1" fill="currentColor">
+              <textPath href="#sealCircle" startOffset="0%">
+                GAU SEVA • गौ सेवा • KARUNA • करुणा •
+              </textPath>
+            </text>
+          </svg>
+          <!-- Center Sacred Om -->
+          <span class="absolute font-serifHindi text-xl sm:text-2xl font-bold text-maroon-800 group-hover:scale-110 transition-transform">
+            ॐ
+          </span>
         </div>
-        <a href="#donate" class="btn-donate-top" id="topDonateBtn">❤ दान करें</a>
+
+        <div class="flex flex-col">
+          <span class="font-serifHindi text-lg sm:text-xl font-bold text-maroon-900 leading-tight tracking-tight" data-i18n="brandName">
+            श्री गौ सेवा परिवार
+          </span>
+          <span class="text-[11px] sm:text-xs font-medium text-saffron-700 tracking-wider uppercase">
+            Shri Gau Seva Parivar
+          </span>
+        </div>
+      </a>
+
+      <!-- Center: Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
+        <a href="#sankalp" class="hover:text-maroon-800 transition-colors py-1" data-i18n="navAbout">परिचय</a>
+        <a href="#panch-seva" class="hover:text-maroon-800 transition-colors py-1" data-i18n="navSeva">सेवा</a>
+        <a href="#daan" class="hover:text-maroon-800 transition-colors py-1 font-semibold text-maroon-800" data-i18n="navDaan">दान</a>
+        <a href="#jhalak" class="hover:text-maroon-800 transition-colors py-1" data-i18n="navGallery">झलक</a>
+        <a href="#sampark" class="hover:text-maroon-800 transition-colors py-1" data-i18n="navContact">संपर्क</a>
+      </nav>
+
+      <!-- Right: Bilingual Toggle (हिं / EN) + WhatsApp Quick Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Toggle Pill -->
+        <div class="inline-flex items-center bg-cream-200/80 p-1 rounded-full border border-cream-300" role="group" aria-label="Language Switcher">
+          <button id="btn-lang-hi" onclick="setLanguage('hi')" class="px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-maroon-800 text-cream-50 shadow-sm">
+            हिं
+          </button>
+          <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-xs font-bold transition-all text-stone-700 hover:text-maroon-800">
+            EN
+          </button>
+        </div>
+
+        <!-- WhatsApp Quick Action -->
+        <a href="https://wa.me/918306865537?text=%E0%A4%9C%E0%A4%AF%20%E0%A4%97%E0%A5%8C%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE!%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%97%E0%A5%8C%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%20%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%20%E0%A4%B8%E0%A5%87%20%E0%A4%9C%E0%A5%81%E0%A4%A1%E0%A4%BC%E0%A4%A8%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A4%BE/%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4"
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 bg-forest-600 hover:bg-forest-700 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-sm hover:shadow transition-all">
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span data-i18n="navChat">बात करें</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-maroon-900 hover:bg-cream-200 transition-colors" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-t border-cream-300 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#sankalp" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-stone-800 hover:bg-cream-200/70" data-i18n="navAbout">परिचय</a>
+      <a href="#panch-seva" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-stone-800 hover:bg-cream-200/70" data-i18n="navSeva">सेवा</a>
+      <a href="#daan" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-maroon-800 bg-saffron-500/15" data-i18n="navDaan">दान</a>
+      <a href="#jhalak" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-stone-800 hover:bg-cream-200/70" data-i18n="navGallery">झलक</a>
+      <a href="#sampark" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-stone-800 hover:bg-cream-200/70" data-i18n="navContact">संपर्क</a>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="sun-rays"></div>
-    <div class="container hero-grid">
-      <div>
-        <span class="tag" id="heroTag">गौ सेवा • गौ रक्षा • गौ सम्मान</span>
-        <h1 id="heroTitle">गौ सेवा ही <span>सच्ची ईश्वर सेवा</span> है।</h1>
-        <p id="heroSub">निराश्रित, बीमार और वृद्ध गौमाताओं के लिए पौष्टिक चारा, चिकित्सा, प्रातःकालीन प्रकाश में सेवा और सुरक्षित आश्रय — आपके सहयोग से हर दिन।</p>
-        <div class="hero-btns">
-          <a href="#donate" class="btn-primary" id="heroDonateBtn">गौ सेवा में दान करें</a>
-          <a href="#gallery" class="btn-secondary" id="heroGalleryBtn">12 सेवा फ़ोटो देखें</a>
+  <!-- ========================================================= -->
+  <!-- 1. HERO SECTION (With Sacred Sun-Ray Arc Motif)           -->
+  <!-- ========================================================= -->
+  <section id="top" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 sunray-bg overflow-hidden">
+    <!-- Decorative Radial Sun-Ray Arc SVG (Inspired by PDF Page 1 & 2) -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 flex justify-center overflow-hidden opacity-45">
+      <svg viewBox="0 0 1000 460" class="w-[1000px] max-w-none h-auto text-maroon-800/30">
+        <!-- Dashed Semi-Circle Horizon -->
+        <path d="M 110 450 A 390 390 0 0 1 890 450" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <path d="M 160 450 A 340 340 0 0 1 840 450" fill="none" stroke="#D97706" stroke-width="0.8" stroke-dasharray="2 8"/>
+        <!-- Radial Sun Rays -->
+        <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+          <line x1="500" y1="60" x2="500" y2="15" />
+          <line x1="399" y1="73" x2="387" y2="30" />
+          <line x1="305" y1="112" x2="282" y2="73" />
+          <line x1="224" y1="174" x2="192" y2="142" />
+          <line x1="162" y1="255" x2="123" y2="232" />
+          <line x1="123" y1="349" x2="80" y2="337" />
+          <line x1="601" y1="73" x2="613" y2="30" />
+          <line x1="695" y1="112" x2="718" y2="73" />
+          <line x1="776" y1="174" x2="808" y2="142" />
+          <line x1="838" y1="255" x2="877" y2="232" />
+          <line x1="877" y1="349" x2="920" y2="337" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <!-- Sacred Top Pill Badges -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-1.5 rounded-full bg-cream-100 border border-saffron-500/40 shadow-sm mb-6">
+        <span class="text-xs sm:text-sm font-semibold text-maroon-800" data-i18n="pill1">गौ सेवा</span>
+        <span class="text-saffron-600">•</span>
+        <span class="text-xs sm:text-sm font-semibold text-maroon-800" data-i18n="pill2">गौ रक्षा</span>
+        <span class="text-saffron-600">•</span>
+        <span class="text-xs sm:text-sm font-semibold text-maroon-800" data-i18n="pill3">गौ सम्मान</span>
+      </div>
+
+      <!-- Main Hero Headline -->
+      <h1 class="font-serifHindi text-4xl sm:text-5xl md:text-6xl font-bold text-maroon-900 leading-[1.22] tracking-tight mb-5 max-w-3xl mx-auto" data-i18n="heroTitle">
+        गौ सेवा ही सच्ची ईश्वर सेवा है।
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-base sm:text-lg md:text-xl text-stone-700 max-w-2xl mx-auto leading-relaxed mb-8" data-i18n="heroSub">
+        निराश्रित, बीमार और वृद्ध गौमाताओं के लिए चारा, चिकित्सा और सुरक्षित आश्रय – आपके सहयोग से, हर दिन।
+      </p>
+
+      <!-- 3 Quick Highlight Pills (01 हरा चारा | 02 चिकित्सा | 03 आश्रय) -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-9">
+        <div class="flex items-center gap-2 bg-white/90 border border-cream-300 px-4 py-2 rounded-full shadow-sm">
+          <span class="text-xs font-bold text-saffron-700 bg-saffron-500/15 px-2 py-0.5 rounded-full">01</span>
+          <span class="text-sm font-semibold text-stone-800" data-i18n="hl1">हरा चारा</span>
+        </div>
+        <div class="flex items-center gap-2 bg-white/90 border border-cream-300 px-4 py-2 rounded-full shadow-sm">
+          <span class="text-xs font-bold text-saffron-700 bg-saffron-500/15 px-2 py-0.5 rounded-full">02</span>
+          <span class="text-sm font-semibold text-stone-800" data-i18n="hl2">चिकित्सा</span>
+        </div>
+        <div class="flex items-center gap-2 bg-white/90 border border-cream-300 px-4 py-2 rounded-full shadow-sm">
+          <span class="text-xs font-bold text-saffron-700 bg-saffron-500/15 px-2 py-0.5 rounded-full">03</span>
+          <span class="text-sm font-semibold text-stone-800" data-i18n="hl3">आश्रय</span>
         </div>
       </div>
 
-      <div class="shlok-card">
-        <div class="shlok-sanskrit">गावो विश्वस्य मातरः</div>
-        <div class="shlok-sub" id="shlokMeaning">गाय सम्पूर्ण विश्व की माता है — करुणा और सेवा का आधार।</div>
-        <div class="stats-row">
+      <!-- Primary & Secondary CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+        <a href="#daan" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-maroon-800 hover:bg-maroon-900 text-cream-50 font-semibold text-base px-8 py-4 rounded-full shadow-lg shadow-maroon-800/20 hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+          <span class="text-saffron-500 text-lg">🪔</span>
+          <span data-i18n="ctaDonate">गौ सेवा में दान करें</span>
+        </a>
+
+        <a href="https://wa.me/918306865537?text=%E0%A4%9C%E0%A4%AF%20%E0%A4%97%E0%A5%8C%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE!%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%97%E0%A5%8C%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A4%BE/%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4"
+           target="_blank" rel="noopener noreferrer"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-cream-100 text-forest-700 border-2 border-forest-600/30 font-semibold text-base px-7 py-3.5 rounded-full shadow-sm hover:shadow transition-all">
+          <svg class="w-5 h-5 fill-forest-600" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span data-i18n="ctaWhatsapp">WhatsApp पर बात करें</span>
+        </a>
+      </div>
+
+      <!-- Sacred Sanskrit Shloka Feature Card (PDF Page 2 Aesthetic) -->
+      <div class="relative max-w-3xl mx-auto bg-white rounded-3xl border border-cream-300 shadow-xl shadow-stone-900/5 p-6 sm:p-10 overflow-hidden">
+        <!-- Decorative Corner Sunburst Lines -->
+        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full border border-dashed border-saffron-500/40 pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full border border-dashed border-maroon-800/20 pointer-events-none"></div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6 text-left">
           <div>
-            <div class="stat-num">01</div>
-            <div class="stat-lbl" id="st1">संकल्प</div>
+            <p class="text-xs font-bold tracking-[0.2em] text-saffron-700 uppercase mb-2">
+              ॐ सुरभ्यै नमः • VEDIC INVOCATION
+            </p>
+            <h2 class="font-serifHindi text-3xl sm:text-4xl font-bold text-maroon-900 leading-snug">
+              गावो विश्वस्य मातरः
+            </h2>
+            <p class="text-sm sm:text-base text-stone-600 mt-1.5" data-i18n="shlokaMeaning">
+              गौमाता सम्पूर्ण विश्व की माता हैं — उनकी सेवा से समस्त सृष्टि का कल्याण होता है।
+            </p>
           </div>
-          <div>
-            <div class="stat-num">12+</div>
-            <div class="stat-lbl" id="st2">सेवा झलक</div>
+
+          <div class="shrink-0 flex flex-col items-center justify-center bg-cream-100 border border-cream-300 rounded-2xl px-6 py-4">
+            <span class="font-serifHindi text-3xl text-maroon-800 font-bold">ॐ</span>
+            <span class="text-[11px] font-bold tracking-[0.22em] text-stone-600 mt-1">GAU MATA</span>
           </div>
-          <div>
-            <div class="stat-num">100%</div>
-            <div class="stat-lbl" id="st3">गौ सेवा में</div>
-          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Continuous Sacred Marquee Ticker -->
+    <div class="mt-12 border-y border-cream-300/80 bg-cream-100/80 py-3.5 marquee-wrapper overflow-hidden">
+      <div class="flex whitespace-nowrap animate-marquee w-max">
+        <div class="flex items-center gap-8 px-4 text-sm sm:text-base font-semibold text-maroon-800">
+          <span>ॐ सुरभ्यै नमः</span>
+          <span class="text-saffron-600">✦</span>
+          <span>Gau Raksha</span>
+          <span class="text-saffron-600">✦</span>
+          <span>गौ रक्षा</span>
+          <span class="text-saffron-600">✦</span>
+          <span>गावो विश्वस्य मातरः</span>
+          <span class="text-saffron-600">✦</span>
+          <span>करुणा • Karuna</span>
+          <span class="text-saffron-600">✦</span>
+          <span>Gau Seva Parivar</span>
+          <span class="text-saffron-600">✦</span>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="flex items-center gap-8 px-4 text-sm sm:text-base font-semibold text-maroon-800" aria-hidden="true">
+          <span>ॐ सुरभ्यै नमः</span>
+          <span class="text-saffron-600">✦</span>
+          <span>Gau Raksha</span>
+          <span class="text-saffron-600">✦</span>
+          <span>गौ रक्षा</span>
+          <span class="text-saffron-600">✦</span>
+          <span>गावो विश्वस्य मातरः</span>
+          <span class="text-saffron-600">✦</span>
+          <span>करुणा • Karuna</span>
+          <span class="text-saffron-600">✦</span>
+          <span>Gau Seva Parivar</span>
+          <span class="text-saffron-600">✦</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 01 Sankalp -->
-  <section id="sankalp">
-    <div class="container">
-      <div class="sec-head">
-        <h2 id="sankalpHeading">01 हमारा संकल्प</h2>
-        <p id="sankalpSub">हर निराश्रित गौवंश को सुरक्षित जीवन, सम्मान और समय पर उपचार देना हमारा संकल्प है।</p>
-      </div>
-      <div class="sankalp-box">
-        <div class="sankalp-img-wrap">
-          <img id="sankalpImg" src="" alt="01 हमारा संकल्प" />
+  <!-- ========================================================= -->
+  <!-- 2. हमारा संकल्प (OUR SANKALP / ABOUT SECTION)             -->
+  <!-- ========================================================= -->
+  <section id="sankalp" class="py-16 sm:py-24 bg-cream-100/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        
+        <!-- Left Column: Serene Calf/Cow Image Card (PDF Page 3) -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-forest-700 aspect-[4/4.3] group">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Gir_cow_01.jpg/800px-Gir_cow_01.jpg"
+              alt="गौमाता और बछड़ा हरियाली में"
+              onerror="this.onerror=null; this.src=window.getCowFallbackSVG('हमारा संकल्प • गौ सेवा', '#2D6A4F');"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <span class="inline-block bg-saffron-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-2" data-i18n="sankalpBadge">
+                करुणा और समर्पण
+              </span>
+              <p class="font-serifHindi text-lg sm:text-xl leading-snug" data-i18n="sankalpImgCaption">
+                हर निराश्रित गौवंश को प्रेम, पोषण और सम्मानजनक जीवन देना ही हमारा धर्म है।
+              </p>
+            </div>
+          </div>
         </div>
-        <div>
-          <span class="cond-badge" id="sankalpCondition">स्थिति: संरक्षित व पोषित बछड़ा</span>
-          <h3 id="sankalpTitle" style="font-size: 1.45rem; margin-bottom: 10px;">करुणा और संरक्षण का पहला कदम</h3>
-          <p id="sankalpDesc" style="color: var(--muted); margin-bottom: 18px;">
-            यह परिवार हर उस व्यक्ति का है जो गौमाता के प्रति करुणा रखता है। आपका हर छोटा योगदान किसी गौमाता के लिए एक पूरा सुरक्षित दिन बन जाता है।
+
+        <!-- Right Column: Mission Narrative & Impact Counters -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 text-saffron-700 font-bold text-sm tracking-wider uppercase">
+            <span class="w-8 h-0.5 bg-saffron-600 rounded-full"></span>
+            <span data-i18n="sankalpEyebrow">हमारा परिचय एवं उद्देश्य</span>
+          </div>
+
+          <h2 class="font-serifHindi text-3xl sm:text-4xl md:text-5xl font-bold text-maroon-900 leading-tight" data-i18n="sankalpTitle">
+            हमारा संकल्प
+          </h2>
+
+          <p class="text-base sm:text-lg text-stone-700 leading-relaxed" data-i18n="sankalpP1">
+            <strong>श्री गौ सेवा परिवार</strong> केवल एक संस्था नहीं, बल्कि गौभक्तों का एक संवेदनशील परिवार है जो सड़कों पर भटकती निराश्रित, दुर्घटनाग्रस्त, बीमार और वृद्ध गौमाताओं की निस्वार्थ सेवा के लिए समर्पित है।
           </p>
-          <a href="#donate" class="btn-primary" id="sankalpCta">संकल्प में योगदान दें</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Panch Seva -->
-  <section style="padding-top: 10px;">
-    <div class="container">
-      <div class="sec-head">
-        <h2 id="panchHeading">पंच सेवा</h2>
-        <p id="panchSub">गौशाला में दैनिक सेवा के पाँच प्रमुख स्तंभ</p>
-      </div>
-      <div class="panch-grid" id="panchList"></div>
-    </div>
-  </section>
+          <p class="text-base sm:text-lg text-stone-700 leading-relaxed" data-i18n="sankalpP2">
+            हमारा संकल्प है कि किसी भी गौमाता को भूख, प्यास या उपचार के अभाव में कष्ट न सहना पड़े। समाज के सहयोग और पारदर्शी व्यवस्था के माध्यम से प्रत्येक गौवंश को स्वच्छ आवास, ताज़ा हरा चारा और समय पर पशु-चिकित्सा उपलब्ध कराई जाती है।
+          </p>
 
-  <!-- 12 Photos Gallery -->
-  <section id="gallery">
-    <div class="container">
-      <div class="sec-head">
-        <h2 id="galleryHeading">गौशाला की झलक — 12 सेवा चित्र</h2>
-        <p id="gallerySub">सेवकों (लोगों) के साथ गौसेवा, प्रातःकाल के प्रकाश में गौवंश और प्रत्येक चित्र की वास्तविक स्थिति व विवरण</p>
-      </div>
-      <div class="gallery-grid" id="galleryGrid"></div>
-    </div>
-  </section>
-
-  <!-- Donate -->
-  <section id="donate">
-    <div class="container">
-      <div class="sec-head">
-        <h2 id="donateHeading">दान • DAAN</h2>
-        <p id="donateSub">राशि चुनें और किसी भी UPI ऐप से QR कोड स्कैन या UPI ID द्वारा सीधे दान करें।</p>
-      </div>
-      <div class="donate-box">
-        <div>
-          <strong id="chooseAmtLbl">दान राशि चुनें (₹):</strong>
-          <div class="amt-list" id="amtList">
-            <button type="button" class="amt-btn" onclick="selectAmt(501, this)">₹501</button>
-            <button type="button" class="amt-btn active" onclick="selectAmt(1100, this)">₹1,100</button>
-            <button type="button" class="amt-btn" onclick="selectAmt(2100, this)">₹2,100</button>
-            <button type="button" class="amt-btn" onclick="selectAmt(5100, this)">₹5,100</button>
+          <!-- Impact Counters -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-cream-300 shadow-sm text-center">
+              <div class="font-serifHindi text-2xl sm:text-3xl font-bold text-maroon-800">101+</div>
+              <div class="text-xs sm:text-sm font-medium text-stone-600 mt-1" data-i18n="stat1">गौमाता की दैनिक सेवा</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-cream-300 shadow-sm text-center">
+              <div class="font-serifHindi text-2xl sm:text-3xl font-bold text-forest-600">365</div>
+              <div class="text-xs sm:text-sm font-medium text-stone-600 mt-1" data-i18n="stat2">दिन निरंतर चारा व जल</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-cream-300 shadow-sm text-center">
+              <div class="font-serifHindi text-2xl sm:text-3xl font-bold text-saffron-600">100%</div>
+              <div class="text-xs sm:text-sm font-medium text-stone-600 mt-1" data-i18n="stat3">पारदर्शी गौ सेवा उपयोग</div>
+            </div>
           </div>
-          <p id="selectedAmtText" style="font-weight: 700; color: var(--accent-dark); margin-bottom: 12px;">चयनित राशि: ₹1,100</p>
-          <p id="donateNote" style="color: var(--muted); font-size: 0.92rem;">
-            भुगतान के बाद रसीद या पुष्टि के लिए नीचे दिए गए WhatsApp नंबर पर संदेश भेज सकते हैं।
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. पंच सेवा (PANCH SEVA - 5 PILLARS OF SERVICE)           -->
+  <!-- ========================================================= -->
+  <section id="panch-seva" class="py-16 sm:py-24 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block px-4 py-1 rounded-full bg-maroon-800/10 text-maroon-800 text-xs font-bold tracking-wider uppercase mb-3">
+          PANCH SEVA • पंच सेवा
+        </span>
+        <h2 class="font-serifHindi text-3xl sm:text-4xl md:text-5xl font-bold text-maroon-900 mb-4" data-i18n="panchTitle">
+          पंच सेवा
+        </h2>
+        <p class="text-base sm:text-lg text-stone-700 leading-relaxed" data-i18n="panchSubtitle">
+          यह परिवार हर उस व्यक्ति का है जो गौमाता के प्रति करुणा रखता है। आपका हर छोटा योगदान किसी गौमाता के लिए एक पूरा दिन बन जाता है।
+        </p>
+      </div>
+
+      <!-- 5 Interactive Seva Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        
+        <!-- Card 1 -->
+        <div class="group bg-white rounded-3xl p-7 border border-cream-300 shadow-sm hover:shadow-xl hover:border-saffron-500/50 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-forest-600/10 text-forest-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+              🌾
+            </div>
+            <div class="text-xs font-bold text-saffron-700 uppercase tracking-wider mb-1">सेवा 01</div>
+            <h3 class="font-serifHindi text-xl sm:text-2xl font-bold text-maroon-900 mb-3" data-i18n="seva1Title">
+              हरा चारा एवं पौष्टिक आहार
+            </h3>
+            <p class="text-sm sm:text-base text-stone-600 leading-relaxed" data-i18n="seva1Desc">
+              प्रतिदिन ताज़ा हरा चारा, भूसा, गुड़, खली और पौष्टिक आहार की व्यवस्था ताकि प्रत्येक गौमाता स्वस्थ और ऊर्जावान रहे।
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream-200 flex items-center justify-between">
+            <span class="text-xs font-semibold text-forest-700">₹251 से सहयोग प्रारंभ</span>
+            <a href="#daan" onclick="selectSevaPreset('हरा चारा सेवा', 251)" class="text-sm font-bold text-maroon-800 hover:text-saffron-600 inline-flex items-center gap-1" data-i18n="sevaBtn">
+              सेवा चुनें →
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group bg-white rounded-3xl p-7 border border-cream-300 shadow-sm hover:shadow-xl hover:border-saffron-500/50 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-maroon-800/10 text-maroon-800 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+              🩺
+            </div>
+            <div class="text-xs font-bold text-saffron-700 uppercase tracking-wider mb-1">सेवा 02</div>
+            <h3 class="font-serifHindi text-xl sm:text-2xl font-bold text-maroon-900 mb-3" data-i18n="seva2Title">
+              आकस्मिक चिकित्सा एवं उपचार
+            </h3>
+            <p class="text-sm sm:text-base text-stone-600 leading-relaxed" data-i18n="seva2Desc">
+              सड़क दुर्घटना में घायल या बीमार गौवंश के लिए त्वरित प्राथमिक उपचार, दवाइयाँ, मरहम-पट्टी और अनुभवी पशु चिकित्सकों की देखरेख।
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream-200 flex items-center justify-between">
+            <span class="text-xs font-semibold text-maroon-800">₹1,100 चिकित्सा निधि</span>
+            <a href="#daan" onclick="selectSevaPreset('चिकित्सा सहायता', 1100)" class="text-sm font-bold text-maroon-800 hover:text-saffron-600 inline-flex items-center gap-1" data-i18n="sevaBtn">
+              सेवा चुनें →
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group bg-white rounded-3xl p-7 border border-cream-300 shadow-sm hover:shadow-xl hover:border-saffron-500/50 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-saffron-500/15 text-saffron-700 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+              🏡
+            </div>
+            <div class="text-xs font-bold text-saffron-700 uppercase tracking-wider mb-1">सेवा 03</div>
+            <h3 class="font-serifHindi text-xl sm:text-2xl font-bold text-maroon-900 mb-3" data-i18n="seva3Title">
+              सुरक्षित आश्रय एवं गौशाला
+            </h3>
+            <p class="text-sm sm:text-base text-stone-600 leading-relaxed" data-i18n="seva3Desc">
+              सर्दी, गर्मी और बरसात से बचाव के लिए हवादार टीन शेड, स्वच्छ पेयजल और शांत प्राकृतिक वातावरण में सुरक्षित आश्रय।
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream-200 flex items-center justify-between">
+            <span class="text-xs font-semibold text-saffron-700">₹501 एक दिन का भोजन</span>
+            <a href="#daan" onclick="selectSevaPreset('एक दिन का भोजन एवं आश्रय', 501)" class="text-sm font-bold text-maroon-800 hover:text-saffron-600 inline-flex items-center gap-1" data-i18n="sevaBtn">
+              सेवा चुनें →
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="group bg-white rounded-3xl p-7 border border-cream-300 shadow-sm hover:shadow-xl hover:border-saffron-500/50 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-amber-700/10 text-amber-800 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+              🤍
+            </div>
+            <div class="text-xs font-bold text-saffron-700 uppercase tracking-wider mb-1">सेवा 04</div>
+            <h3 class="font-serifHindi text-xl sm:text-2xl font-bold text-maroon-900 mb-3" data-i18n="seva4Title">
+              वृद्ध एवं निराश्रित गौ संरक्षण
+            </h3>
+            <p class="text-sm sm:text-base text-stone-600 leading-relaxed" data-i18n="seva4Desc">
+              दूध देना बंद करने के बाद छोड़ दी गई वृद्ध एवं अशक्त गौमाताओं को आजीवन स्नेह, सम्मान और विशेष देखभाल प्रदान करना।
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream-200 flex items-center justify-between">
+            <span class="text-xs font-semibold text-amber-800">₹2,100 मासिक पोषण</span>
+            <a href="#daan" onclick="selectSevaPreset('गौमाता मासिक पोषण', 2100)" class="text-sm font-bold text-maroon-800 hover:text-saffron-600 inline-flex items-center gap-1" data-i18n="sevaBtn">
+              सेवा चुनें →
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 5 (Spans 2 columns on lg for balanced layout) -->
+        <div class="group bg-gradient-to-br from-maroon-900 to-maroon-800 text-cream-50 rounded-3xl p-7 sm:p-8 shadow-lg md:col-span-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-xl">
+            <div class="inline-flex items-center gap-2 bg-white/10 text-saffron-500 text-xs font-bold px-3 py-1 rounded-full">
+              <span>सेवा 05 • GAU RAKSHA & AWARENESS</span>
+            </div>
+            <h3 class="font-serifHindi text-2xl sm:text-3xl font-bold text-white" data-i18n="seva5Title">
+              गौ वंश संवर्धन एवं जन-जागरूकता
+            </h3>
+            <p class="text-sm sm:text-base text-cream-200 leading-relaxed" data-i18n="seva5Desc">
+              भारतीय देशी गौवंश के महत्व, पंचगव्य उपयोग और समाज में गौ-रक्षा के प्रति संवेदनशीलता जगाने हेतु निरंतर अभियान व स्वयंसेवा।
+            </p>
+          </div>
+          <div class="shrink-0 w-full sm:w-auto">
+            <a href="#sampark" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-saffron-500 hover:bg-saffron-600 text-maroon-900 font-bold px-6 py-3.5 rounded-full shadow-md transition-all" data-i18n="joinVolunteer">
+              स्वयंसेवक बनें →
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. दान (DAAN - INTERACTIVE UPI DONATION SECTION)           -->
+  <!-- ========================================================= -->
+  <section id="daan" class="py-16 sm:py-24 bg-cream-100 border-y border-cream-300/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 bg-white border border-saffron-500/40 px-4 py-1 rounded-full text-xs font-bold tracking-[0.2em] text-maroon-800 uppercase mb-3">
+          <span>दान • DAAN</span>
+        </div>
+        <h2 class="font-serifHindi text-3xl sm:text-5xl font-bold text-maroon-900 mb-3" data-i18n="daanTitle">
+          गौ सेवा में सहयोग करें
+        </h2>
+        <p class="text-base sm:text-lg text-stone-700" data-i18n="daanSubtitle">
+          राशि और सेवा चुनें, फिर किसी भी UPI ऐप से QR स्कैन करें।
+        </p>
+      </div>
+
+      <!-- Interactive Donation Card -->
+      <div class="bg-white rounded-3xl shadow-xl border border-cream-300 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        
+        <!-- Left Side: Seva & Amount Selector -->
+        <div class="lg:col-span-7 p-6 sm:p-10 space-y-7">
+          
+          <!-- Step 1: Select Seva Category -->
+          <div>
+            <label class="block text-sm font-bold text-maroon-900 mb-3" data-i18n="step1Label">
+              1. सेवा का प्रकार चुनें:
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="seva-options">
+              <button type="button" onclick="selectSevaPreset('हरा चारा सेवा', 251, this)" class="seva-option-btn active text-left p-3.5 rounded-2xl border-2 border-maroon-800 bg-maroon-800/5 transition-all">
+                <div class="font-bold text-maroon-900 text-sm">🌾 हरा चारा सेवा</div>
+                <div class="text-xs text-stone-600 mt-0.5">गौमाताओं हेतु ताज़ा चारा (₹251)</div>
+              </button>
+
+              <button type="button" onclick="selectSevaPreset('एक दिन का भोजन', 501, this)" class="seva-option-btn text-left p-3.5 rounded-2xl border-2 border-cream-300 hover:border-saffron-500 transition-all">
+                <div class="font-bold text-stone-800 text-sm">🥣 एक दिन का पूर्ण भोजन</div>
+                <div class="text-xs text-stone-600 mt-0.5">चारा, गुड़ एवं दाना सेवा (₹501)</div>
+              </button>
+
+              <button type="button" onclick="selectSevaPreset('चिकित्सा सहायता', 1100, this)" class="seva-option-btn text-left p-3.5 rounded-2xl border-2 border-cream-300 hover:border-saffron-500 transition-all">
+                <div class="font-bold text-stone-800 text-sm">🩺 चिकित्सा सहायता</div>
+                <div class="text-xs text-stone-600 mt-0.5">बीमार गौवंश औषधि एवं उपचार (₹1,100)</div>
+              </button>
+
+              <button type="button" onclick="selectSevaPreset('गौमाता मासिक पोषण', 2100, this)" class="seva-option-btn text-left p-3.5 rounded-2xl border-2 border-cream-300 hover:border-saffron-500 transition-all">
+                <div class="font-bold text-stone-800 text-sm">🐄 गौमाता मासिक पोषण</div>
+                <div class="text-xs text-stone-600 mt-0.5">एक गौमाता का संपूर्ण माह पोषण (₹2,100)</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Select or Enter Custom Amount -->
+          <div>
+            <label class="block text-sm font-bold text-maroon-900 mb-3" data-i18n="step2Label">
+              2. सहयोग राशि चुनें या दर्ज करें (₹):
+            </label>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 mb-3">
+              <button type="button" onclick="setAmount(101)" class="amt-btn py-2.5 px-2 rounded-xl border border-cream-300 font-bold text-sm text-stone-800 hover:border-maroon-800 transition-all" data-amt="101">₹101</button>
+              <button type="button" onclick="setAmount(251)" class="amt-btn py-2.5 px-2 rounded-xl border-2 border-maroon-800 bg-maroon-800 text-white font-bold text-sm transition-all" data-amt="251">₹251</button>
+              <button type="button" onclick="setAmount(501)" class="amt-btn py-2.5 px-2 rounded-xl border border-cream-300 font-bold text-sm text-stone-800 hover:border-maroon-800 transition-all" data-amt="501">₹501</button>
+              <button type="button" onclick="setAmount(1100)" class="amt-btn py-2.5 px-2 rounded-xl border border-cream-300 font-bold text-sm text-stone-800 hover:border-maroon-800 transition-all" data-amt="1100">₹1,100</button>
+              <button type="button" onclick="setAmount(2100)" class="amt-btn py-2.5 px-2 rounded-xl border border-cream-300 font-bold text-sm text-stone-800 hover:border-maroon-800 transition-all" data-amt="2100">₹2,100</button>
+              <button type="button" onclick="setAmount(5100)" class="amt-btn py-2.5 px-2 rounded-xl border border-cream-300 font-bold text-sm text-stone-800 hover:border-maroon-800 transition-all" data-amt="5100">₹5,100</button>
+            </div>
+
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-lg font-bold text-maroon-800">₹</span>
+              <input
+                type="number"
+                id="custom-amount"
+                min="1"
+                value="251"
+                oninput="handleCustomAmount(this.value)"
+                placeholder="अन्य राशि लिखें (जैसे 1500)"
+                class="w-full pl-9 pr-4 py-3 rounded-2xl bg-cream-50 border border-cream-300 focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 outline-none font-bold text-lg text-maroon-900"
+              />
+            </div>
+          </div>
+
+          <!-- Donor Optional Name -->
+          <div>
+            <label for="donor-name" class="block text-xs font-semibold text-stone-600 mb-1.5" data-i18n="donorNameLabel">
+              आपका शुभ नाम (रसीद / WhatsApp सूचना हेतु - वैकल्पिक)
+            </label>
+            <input
+              type="text"
+              id="donor-name"
+              placeholder="उदा. श्री राजेश शर्मा"
+              class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-maroon-800 outline-none text-sm text-stone-800"
+            />
+          </div>
+        </div>
+
+        <!-- Right Side: Dynamic UPI QR Code Card -->
+        <div class="lg:col-span-5 bg-gradient-to-b from-cream-100 to-cream-200/70 p-6 sm:p-10 border-t lg:border-t-0 lg:border-l border-cream-300 flex flex-col items-center justify-center text-center">
+          
+          <div class="inline-flex items-center gap-1.5 bg-white px-3.5 py-1 rounded-full border border-cream-300 text-xs font-bold text-maroon-800 mb-3 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-forest-600"></span>
+            <span id="qr-selected-seva">हरा चारा सेवा</span> • <span id="qr-selected-amt" class="text-forest-700">₹251</span>
+          </div>
+
+          <!-- QR Code Container -->
+          <div class="bg-white p-4 rounded-3xl shadow-md border-2 border-saffron-500/40 mb-4 relative">
+            <img
+              id="upi-qr-img"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi%3A%2F%2Fpay%3Fpa%3D8306865537%40upi%26pn%3DShri%2520Gau%2520Seva%2520Parivar%26am%3D251%26cu%3DINR%26tn%3DGau%2520Seva"
+              alt="UPI QR Code - Shri Gau Seva Parivar"
+              class="w-44 h-44 sm:w-48 sm:h-48 rounded-xl object-contain"
+            />
+          </div>
+
+          <!-- UPI ID Copy Box -->
+          <div class="w-full max-w-xs bg-white rounded-2xl px-3.5 py-2.5 border border-cream-300 flex items-center justify-between gap-2 mb-3 shadow-sm">
+            <div class="text-left truncate">
+              <div class="text-[10px] font-semibold text-stone-500 uppercase">UPI ID / Mobile</div>
+              <div id="upi-id-text" class="text-xs sm:text-sm font-bold text-maroon-900 truncate">8306865537@upi</div>
+            </div>
+            <button type="button" id="copy-upi-btn" onclick="copyText(siteConfig.upiId, 'UPI ID कॉपी हो गई है')" class="shrink-0 px-3 py-1.5 rounded-xl bg-cream-200 hover:bg-maroon-800 hover:text-white text-maroon-900 text-xs font-bold transition-colors">
+              कॉपी करें
+            </button>
+          </div>
+
+          <!-- Pay via UPI App Deep Link -->
+          <a id="upi-app-link" href="upi://pay?pa=8306865537@upi&pn=Shri%20Gau%20Seva%20Parivar&am=251&cu=INR&tn=Gau%20Seva"
+             class="w-full max-w-xs inline-flex items-center justify-center gap-2 bg-maroon-800 hover:bg-maroon-900 text-cream-50 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-full shadow-sm transition-all mb-3">
+            <span>📲</span>
+            <span data-i18n="payUpiAppBtn">UPI ऐप से सीधे भुगतान करें</span>
+          </a>
+
+          <!-- Supported UPI Apps Badges -->
+          <div class="flex items-center justify-center gap-2 text-[11px] font-bold text-stone-600 mb-5">
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-cream-300">GPay</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-cream-300">PhonePe</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-cream-300">Paytm</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-cream-300">BHIM</span>
+          </div>
+
+          <!-- Confirm on WhatsApp CTA -->
+          <button type="button" onclick="confirmDonationOnWhatsApp()" class="w-full max-w-xs inline-flex items-center justify-center gap-2 bg-forest-600 hover:bg-forest-700 text-white font-bold text-sm py-3.5 px-5 rounded-full shadow-md hover:shadow-lg transition-all">
+            <span>✅</span>
+            <span data-i18n="confirmWaBtn">मैंने दान कर दिया (WhatsApp सूचना)</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 5. गौशाला की झलक (GAUSHALA GALLERY & PEACE QUOTE)        -->
+  <!-- ========================================================= -->
+  <section id="jhalak" class="py-16 sm:py-24 bg-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Poetic Banner (PDF Page 7 & 8: "गौशाला की झलक" & "शांति, स्नेह और सेवा") -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] text-saffron-700 uppercase block mb-2">
+            GAUSHALA GLIMPSES • पावन दर्शन
+          </span>
+          <h2 class="font-serifHindi text-3xl sm:text-4xl md:text-5xl font-bold text-maroon-900" data-i18n="galleryTitle">
+            गौशाला की झलक
+          </h2>
+        </div>
+
+        <div class="bg-cream-100 border border-saffron-500/40 rounded-2xl px-6 py-4 shadow-sm">
+          <p class="font-serifHindi text-2xl sm:text-3xl font-bold text-maroon-800" data-i18n="peaceQuote">
+            “शांति, स्नेह और सेवा”
           </p>
         </div>
+      </div>
 
-        <div class="qr-panel">
-          <img id="qrImg" src="" alt="UPI QR Code" />
-          <div id="payeeName" style="font-weight: 700;">Shri Gau Seva Parivar</div>
-          <div class="upi-chip" id="upiIdDisplay">shrigausevaparivar@okicici</div>
-        </div>
+      <!-- Dynamic Responsive Gallery Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Rendered dynamically via renderGallery() -->
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact">
-    <div class="container">
-      <div class="sec-head">
-        <h2 id="contactHeading">संपर्क व सहायता</h2>
-        <p id="contactSub">दान, स्वयंसेवा या गौशाला दर्शन से जुड़ी किसी भी जानकारी के लिए संपर्क करें।</p>
-      </div>
-      <div class="contact-cards">
-        <div class="contact-card">
-          <div style="font-size: 0.85rem; color: var(--muted);" id="lblHelpPhone">हेल्प सपोर्ट नंबर</div>
-          <a id="supportPhoneLink" href="tel:+918306865537">+91 8306865537</a>
-        </div>
-        <div class="contact-card">
-          <div style="font-size: 0.85rem; color: var(--muted);" id="lblWaPhone">WhatsApp संपर्क</div>
-          <a id="whatsappLink" href="https://wa.me/918306865537" target="_blank" rel="noopener">+91 8306865537</a>
-        </div>
-        <div class="contact-card">
-          <div style="font-size: 0.85rem; color: var(--muted);" id="lblEmail">ईमेल</div>
-          <a id="emailLink" href="mailto:shrigausevaparivar@gmail.com">shrigausevaparivar@gmail.com</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;">
-        <div>
-          <div style="font-size:1.2rem; font-weight:700;">श्री गौ सेवा परिवार • Shri Gau Seva Parivar</div>
-          <p style="color:#d7c9b6; font-size:0.92rem;">गावो विश्वस्य मातरः — आपके दान का हर रुपया गौ सेवा में लगता है।</p>
-        </div>
-        <a href="#donate" class="btn-donate-top">❤ दान करें</a>
-      </div>
-      <div class="foot-bottom">
-        <span>© 2026 Shri Gau Seva Parivar • सर्वाधिकार सुरक्षित</span>
-        <span>जय गौमाता</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
-    <div class="lb-card">
-      <img id="lbImg" src="" alt="" />
-      <div class="lb-body">
-        <button type="button" class="lb-close" onclick="closeLightbox()">✕</button>
-        <span class="cond-badge" id="lbCond"></span>
-        <h3 id="lbTitle" style="margin-bottom: 6px;"></h3>
-        <p id="lbDesc" style="color: var(--muted);"></p>
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-3xl w-full bg-cream-50 rounded-3xl overflow-hidden shadow-2xl border border-cream-300">
+      <button onclick="closeLightbox()" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-maroon-800 flex items-center justify-center text-xl transition-colors" aria-label="Close">
+        ✕
+      </button>
+      <img id="lightbox-img" src="" alt="Gallery Preview" class="w-full max-h-[75vh] object-cover" />
+      <div class="p-4 sm:p-5 text-center bg-cream-50">
+        <p id="lightbox-caption" class="font-serifHindi text-lg sm:text-xl font-bold text-maroon-900"></p>
       </div>
     </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = "sgsp_site_config_v1";
+  <!-- ========================================================= -->
+  <!-- 6. संपर्क (CONTACT SECTION - PDF Page 13)                 -->
+  <!-- ========================================================= -->
+  <section id="sampark" class="py-16 sm:py-24 bg-cream-100/70 border-t border-cream-300/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Left: Direct Contact Info Cards -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2 text-saffron-700 font-bold text-xs tracking-[0.2em] uppercase">
+            <span>SAMPARK • जुड़ें</span>
+          </div>
+          <h2 class="font-serifHindi text-3xl sm:text-4xl md:text-5xl font-bold text-maroon-900" data-i18n="contactTitle">
+            संपर्क
+          </h2>
+          <p class="text-base sm:text-lg text-stone-700 leading-relaxed" data-i18n="contactSub">
+            दान, स्वयंसेवा या गौशाला दर्शन — कुछ भी पूछना हो, सीधे WhatsApp या ईमेल करें।
+          </p>
 
-    function makeIllustration(title, subtitle, bg1, bg2, accent) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${bg1}"/>
-            <stop offset="100%" stop-color="${bg2}"/>
-          </linearGradient>
-        </defs>
-        <rect width="800" height="600" fill="url(#g)"/>
-        <circle cx="640" cy="120" r="78" fill="#ffd966" opacity="0.55"/>
-        <circle cx="640" cy="120" r="115" fill="#ffe999" opacity="0.25"/>
-        <path d="M0 440 Q200 390 400 440 T800 430 L800 600 L0 600 Z" fill="${accent}" opacity="0.18"/>
-        <circle cx="400" cy="245" r="74" fill="#fffaf0" stroke="${accent}" stroke-width="4"/>
-        <text x="400" y="266" text-anchor="middle" font-size="68" fill="${accent}" font-family="sans-serif">ॐ</text>
-        <text x="400" y="365" text-anchor="middle" font-size="30" font-weight="bold" fill="#2b1e12" font-family="sans-serif">${title}</text>
-        <text x="400" y="405" text-anchor="middle" font-size="21" fill="#5c4936" font-family="sans-serif">${subtitle}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
+          <!-- WhatsApp / Phone Card -->
+          <div class="bg-white rounded-2xl p-5 border border-cream-300 shadow-sm flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-forest-600/10 text-forest-700 flex items-center justify-center text-xl shrink-0">
+                📞
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-stone-500">WhatsApp एवं हेल्प सपोर्ट</div>
+                <a id="contact-phone-display" href="tel:+918306865537" class="text-lg font-bold text-maroon-900 hover:text-forest-700 transition-colors">
+                  +91 8306865537
+                </a>
+                <div class="text-[11px] text-stone-500 mt-0.5">WhatsApp: <span id="contact-wa-display" class="font-semibold text-forest-700">+91 8306865537</span></div>
+              </div>
+            </div>
+            <a id="contact-wa-btn" href="https://wa.me/918306865537" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-forest-600 hover:bg-forest-700 text-white text-xs font-bold transition-colors">
+              WhatsApp
+            </a>
+          </div>
 
-    function defaultQR() {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
-        <rect width="240" height="240" fill="#ffffff"/>
-        <rect x="20" y="20" width="60" height="60" rx="8" fill="none" stroke="#241b12" stroke-width="8"/>
-        <rect x="38" y="38" width="24" height="24" fill="#b85d19"/>
-        <rect x="160" y="20" width="60" height="60" rx="8" fill="none" stroke="#241b12" stroke-width="8"/>
-        <rect x="178" y="38" width="24" height="24" fill="#b85d19"/>
-        <rect x="20" y="160" width="60" height="60" rx="8" fill="none" stroke="#241b12" stroke-width="8"/>
-        <rect x="38" y="178" width="24" height="24" fill="#b85d19"/>
-        <rect x="105" y="105" width="30" height="30" fill="#241b12"/>
-        <rect x="150" y="150" width="24" height="24" fill="#b85d12"/>
-        <rect x="184" y="184" width="24" height="24" fill="#241b12"/>
-        <text x="120" y="232" text-anchor="middle" font-size="13" font-weight="bold" fill="#675848" font-family="sans-serif">SHRI GAU SEVA PARIVAR UPI</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
+          <!-- Email Card -->
+          <div class="bg-white rounded-2xl p-5 border border-cream-300 shadow-sm flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-saffron-500/15 text-saffron-700 flex items-center justify-center text-xl shrink-0">
+                ✉️
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-stone-500">आधिकारिक ईमेल</div>
+                <a id="contact-email-display" href="mailto:shrigausevaparivar@gmail.com" class="text-sm sm:text-base font-bold text-maroon-900 hover:text-saffron-700 truncate block">
+                  shrigausevaparivar@gmail.com
+                </a>
+              </div>
+            </div>
+            <button type="button" onclick="copyText(siteConfig.email, 'ईमेल पता कॉपी हो गया है')" class="shrink-0 px-3.5 py-2 rounded-full bg-cream-200 hover:bg-maroon-800 hover:text-white text-maroon-900 text-xs font-bold transition-colors">
+              कॉपी
+            </button>
+          </div>
+        </div>
 
+        <!-- Right: Quick Inquiry Form -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 border border-cream-300 shadow-lg">
+          <h3 class="font-serifHindi text-2xl font-bold text-maroon-900 mb-2" data-i18n="formHeading">
+            सीधा संदेश भेजें
+          </h3>
+          <p class="text-sm text-stone-600 mb-6" data-i18n="formSub">
+            अपना विवरण भरें — आपका संदेश सीधे हमारे सेवा परिवार के WhatsApp पर खुल जाएगा।
+          </p>
+
+          <form onsubmit="submitInquiryForm(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5" data-i18n="formName">आपका नाम *</label>
+                <input type="text" id="inq-name" required placeholder="अपना नाम लिखें" class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:border-maroon-800 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5" data-i18n="formPhone">मोबाइल नंबर *</label>
+                <input type="tel" id="inq-phone" required placeholder="+91 98XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:border-maroon-800 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5" data-i18n="formTopic">विषय चुनें</label>
+              <select id="inq-topic" class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:border-maroon-800 outline-none text-sm font-medium text-stone-800">
+                <option value="गौ सेवा दान एवं रसीद">गौ सेवा दान एवं रसीद</option>
+                <option value="स्वयंसेवा (Volunteer)">स्वयंसेवा (Volunteer)</option>
+                <option value="गौशाला दर्शन">गौशाला दर्शन</option>
+                <option value="बीमार गौवंश सूचना">बीमार / घायल गौवंश सूचना</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5" data-i18n="formMsg">आपका संदेश *</label>
+              <textarea id="inq-msg" rows="3" required placeholder="यहाँ अपना संदेश या प्रश्न लिखें..." class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:border-maroon-800 outline-none text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-maroon-800 hover:bg-maroon-900 text-cream-50 font-bold px-8 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all">
+              <span data-i18n="formSubmit">WhatsApp पर संदेश भेजें →</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 7. FOOTER (PDF Page 15)                                   -->
+  <!-- ========================================================= -->
+  <footer class="bg-maroon-900 text-cream-100 pt-14 pb-24 sm:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+        
+        <!-- Brand & Shloka -->
+        <div class="md:col-span-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-saffron-500/20 border border-saffron-500/40 flex items-center justify-center font-serifHindi text-2xl text-saffron-500 font-bold">
+              ॐ
+            </div>
+            <div>
+              <h3 class="font-serifHindi text-2xl font-bold text-white">श्री गौ सेवा परिवार</h3>
+              <p class="text-xs text-saffron-500 tracking-wider uppercase">Shri Gau Seva Parivar</p>
+            </div>
+          </div>
+
+          <p class="font-serifHindi text-xl text-saffron-400 pt-1">
+            गावो विश्वस्य मातरः
+          </p>
+          <p class="text-sm text-cream-200/90 max-w-md leading-relaxed" data-i18n="footerDesc">
+            गाय सम्पूर्ण विश्व की माता है। आपके दान का हर रुपया पूर्ण पारदर्शिता के साथ गौ सेवा, चारा, चिकित्सा और आश्रय में लगता है।
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-sm font-bold text-saffron-500 uppercase tracking-wider">त्वरित लिंक</h4>
+          <ul class="space-y-2 text-sm text-cream-200">
+            <li><a href="#sankalp" class="hover:text-white transition-colors" data-i18n="navAbout">परिचय</a></li>
+            <li><a href="#panch-seva" class="hover:text-white transition-colors" data-i18n="navSeva">सेवा</a></li>
+            <li><a href="#daan" class="hover:text-white transition-colors" data-i18n="navDaan">दान</a></li>
+            <li><a href="#jhalak" class="hover:text-white transition-colors" data-i18n="navGallery">झलक</a></li>
+            <li><a href="#sampark" class="hover:text-white transition-colors" data-i18n="navContact">संपर्क</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-sm font-bold text-saffron-500 uppercase tracking-wider">संपर्क सूत्र</h4>
+          <ul class="space-y-2.5 text-sm text-cream-200">
+            <li>
+              <a id="footer-phone-link" href="tel:+918306865537" class="hover:text-white flex items-center gap-2">
+                <span>📞</span>
+                <span id="footer-phone-text">+91 8306865537</span>
+              </a>
+            </li>
+            <li>
+              <a id="footer-email-link" href="mailto:shrigausevaparivar@gmail.com" class="hover:text-white flex items-center gap-2 break-all">
+                <span>✉️</span>
+                <span id="footer-email-text">shrigausevaparivar@gmail.com</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar + Subtle Admin Login Trigger -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-cream-200/80">
+        <p>© 2026 Shri Gau Seva Parivar सर्वाधिकार सुरक्षित</p>
+        <div class="flex items-center gap-4">
+          <p class="font-serifHindi text-base font-bold text-saffron-400">॥ जय गौमाता ॥</p>
+          <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-cream-200 hover:text-white text-xs font-medium transition-colors" title="Admin Panel">
+            <span>🔒</span>
+            <span>Admin</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom-Right WhatsApp Button ("बात करें") -->
+  <a id="floating-wa-btn" href="https://wa.me/918306865537?text=%E0%A4%9C%E0%A4%AF%20%E0%A4%97%E0%A5%8C%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE!%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%97%E0%A5%8C%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%20%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%20%E0%A4%B8%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%A4%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A4%BE/%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4"
+     target="_blank" rel="noopener noreferrer"
+     class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 bg-forest-600 hover:bg-forest-700 text-white font-bold text-sm px-5 py-3.5 rounded-full shadow-xl shadow-forest-700/30 hover:scale-105 transition-all animate-float">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+    <span data-i18n="floatChat">बात करें</span>
+  </a>
+
+  <!-- ========================================================= -->
+  <!-- ADMIN LOGIN & FULL DASHBOARD MODAL                        -->
+  <!-- ========================================================= -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="relative w-full max-w-4xl bg-cream-50 rounded-3xl shadow-2xl border border-cream-300 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      
+      <!-- Modal Top Header -->
+      <div class="bg-maroon-900 text-cream-50 px-5 sm:px-7 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-saffron-500/20 border border-saffron-500/40 flex items-center justify-center text-saffron-400 text-lg">🔐</span>
+          <div>
+            <h3 class="font-serifHindi text-lg sm:text-xl font-bold text-white">श्री गौ सेवा परिवार — Admin Panel</h3>
+            <p id="admin-sync-badge" class="text-[11px] text-saffron-400">वेबसाइट सेटिंग्स एवं लाइव प्रबंधन</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="admin-logout-btn" type="button" onclick="logoutAdmin()" class="hidden px-3 py-1.5 rounded-full bg-white/15 hover:bg-red-600 text-white text-xs font-bold transition-colors">
+            लॉगआउट (Logout)
+          </button>
+          <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-lg transition-colors" aria-label="Close">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: ADMIN LOGIN SCREEN -->
+      <div id="admin-login-view" class="p-6 sm:p-10 max-w-md mx-auto w-full">
+        <div class="text-center mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-maroon-800/10 text-maroon-800 flex items-center justify-center text-2xl mx-auto mb-3">🪔</div>
+          <h4 class="font-serifHindi text-2xl font-bold text-maroon-900">एडमिन लॉगिन करें</h4>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">QR कोड, UPI ID, हेल्प नंबर और गैलरी फ़ोटो अपडेट करने के लिए लॉगिन करें</p>
+        </div>
+
+        <div id="admin-login-error" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold text-center">
+          गलत ईमेल या पासवर्ड! कृपया सही विवरण दर्ज करें।
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1.5">एडमिन ईमेल (Admin Email)</label>
+            <input type="email" id="admin-email-input" required placeholder="shrigausevaparivar@gmail.com"
+                   class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 focus:border-maroon-800 outline-none text-sm font-medium" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1.5">पासवर्ड (Password)</label>
+            <div class="relative">
+              <input type="password" id="admin-pass-input" required placeholder="••••••••••"
+                     class="w-full px-4 py-3 pr-12 rounded-xl bg-white border border-cream-300 focus:border-maroon-800 outline-none text-sm font-medium" />
+              <button type="button" onclick="toggleAdminPassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-500 hover:text-maroon-800 px-2 py-1">
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-maroon-800 hover:bg-maroon-900 text-cream-50 font-bold py-3.5 rounded-full shadow-md hover:shadow-lg transition-all text-sm">
+            डैशबोर्ड खोलें (Login) →
+          </button>
+        </form>
+      </div>
+
+      <!-- VIEW 2: ADMIN DASHBOARD (3 TABS) -->
+      <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
+        
+        <!-- Tabs Bar -->
+        <div class="bg-cream-100 border-b border-cream-300 px-4 sm:px-6 pt-3 flex gap-2 overflow-x-auto shrink-0">
+          <button type="button" onclick="switchAdminTab('payment')" id="tab-btn-payment"
+                  class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold bg-white text-maroon-900 border-t border-x border-cream-300 whitespace-nowrap">
+            💳 पेमेंट और QR सेटिंग्स
+          </button>
+          <button type="button" onclick="switchAdminTab('contact')" id="tab-btn-contact"
+                  class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-stone-600 hover:text-maroon-900 whitespace-nowrap">
+            📞 संपर्क और हेल्प नंबर
+          </button>
+          <button type="button" onclick="switchAdminTab('gallery')" id="tab-btn-gallery"
+                  class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-stone-600 hover:text-maroon-900 whitespace-nowrap">
+            🖼️ गौशाला गैलरी (<span id="admin-gallery-count">4</span>)
+          </button>
+        </div>
+
+        <!-- Tab Content Scrollable Area -->
+        <div class="p-5 sm:p-7 overflow-y-auto flex-1 space-y-6">
+          
+          <!-- TAB 1: PAYMENT & QR SETTINGS -->
+          <div id="admin-tab-payment" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5">UPI ID (भुगतान हेतु)</label>
+                <input type="text" id="cfg-upi-id" placeholder="8306865537@upi"
+                       class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 focus:border-maroon-800 outline-none text-sm font-bold text-maroon-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5">प्राप्तकर्ता नाम (Payee Name)</label>
+                <input type="text" id="cfg-payee-name" placeholder="Shri Gau Seva Parivar"
+                       class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 focus:border-maroon-800 outline-none text-sm font-medium" />
+              </div>
+            </div>
+
+            <!-- QR Mode Selector -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-300 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h5 class="font-bold text-sm text-maroon-900">QR कोड का प्रकार चुनें</h5>
+                  <p class="text-xs text-stone-500">ऑटो-जनरेटेड QR चुनी गई राशि के अनुसार बदलता है, या आप अपना बैंक/PhonePe QR अपलोड कर सकते हैं</p>
+                </div>
+                <select id="cfg-qr-mode" onchange="toggleCustomQrPreview()" class="px-3.5 py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold text-maroon-900 outline-none">
+                  <option value="dynamic">ऑटो-जनरेटेड डायनामिक QR</option>
+                  <option value="custom">कस्टम अपलोड किया गया QR</option>
+                </select>
+              </div>
+
+              <!-- Custom QR Upload & URL -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center pt-2 border-t border-cream-200">
+                <div class="sm:col-span-4 flex flex-col items-center justify-center bg-cream-50 p-3 rounded-2xl border border-dashed border-cream-300">
+                  <img id="admin-qr-preview" src="" alt="QR Preview" class="w-32 h-32 object-contain rounded-lg bg-white p-1 border border-cream-200" />
+                  <button type="button" onclick="clearCustomQr()" class="mt-2 text-[11px] font-bold text-red-600 hover:underline">
+                    कस्टम QR हटाएं
+                  </button>
+                </div>
+
+                <div class="sm:col-span-8 space-y-3">
+                  <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">अपने फ़ोन/कंप्यूटर से QR फ़ोटो अपलोड करें:</label>
+                    <input type="file" accept="image/*" onchange="handleQrFileUpload(event)"
+                           class="w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-maroon-800 file:text-white hover:file:bg-maroon-900 cursor-pointer" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">या QR इमेज का लिंक (URL) पेस्ट करें:</label>
+                    <input type="text" id="cfg-custom-qr-url" oninput="updateAdminQrFromUrl(this.value)" placeholder="https://..."
+                           class="w-full px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs outline-none" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: CONTACT & SUPPORT NUMBERS -->
+          <div id="admin-tab-contact" class="hidden space-y-4">
+            <div class="bg-white p-5 rounded-2xl border border-cream-300 space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5">हेल्प सपोर्ट फ़ोन नंबर (Help Support Number)</label>
+                <input type="text" id="cfg-support-phone" placeholder="+91 8306865537"
+                       class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-maroon-800 outline-none text-sm font-bold" />
+                <p class="text-[11px] text-stone-500 mt-1">यह नंबर कॉल बटन, संपर्क सेक्शन और फ़ुटर में दिखाई देगा।</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5">WhatsApp नंबर (WhatsApp Number)</label>
+                <input type="text" id="cfg-whatsapp-phone" placeholder="+91 8306865537"
+                       class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-maroon-800 outline-none text-sm font-bold text-forest-700" />
+                <p class="text-[11px] text-stone-500 mt-1">वेबसाइट के सभी 'WhatsApp पर बात करें' और दान पुष्टि बटन इसी नंबर पर खुलेंगे।</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1.5">आधिकारिक ईमेल (Contact Email)</label>
+                <input type="email" id="cfg-contact-email" placeholder="shrigausevaparivar@gmail.com"
+                       class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-maroon-800 outline-none text-sm font-medium" />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: GAUSHALA GALLERY MANAGER -->
+          <div id="admin-tab-gallery" class="hidden space-y-5">
+            
+            <!-- Add New Photo Box -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-300 space-y-3">
+              <h5 class="font-bold text-sm text-maroon-900">➕ नई फ़ोटो जोड़ें (गैलरी बढ़ाएं)</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" id="new-photo-title-hi" placeholder="हिंदी शीर्षक (उदा. गौमाता सेवा)"
+                       class="px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs sm:text-sm outline-none" />
+                <input type="text" id="new-photo-tag" placeholder="टैग (उदा. 05 • सेवा)"
+                       class="px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs sm:text-sm outline-none" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                <div>
+                  <label class="block text-[11px] font-bold text-stone-600 mb-1">फ़ोन/कंप्यूटर से फ़ोटो चुनें:</label>
+                  <input type="file" id="new-photo-file" accept="image/*"
+                         class="w-full text-xs text-stone-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-forest-600 file:text-white cursor-pointer" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-stone-600 mb-1">या फ़ोटो लिंक (Image URL) डालें:</label>
+                  <input type="text" id="new-photo-url" placeholder="https://..."
+                         class="w-full px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs outline-none" />
+                </div>
+              </div>
+
+              <button type="button" onclick="addGalleryPhoto()" class="inline-flex items-center gap-1.5 bg-forest-600 hover:bg-forest-700 text-white text-xs font-bold px-4 py-2.5 rounded-full transition-colors">
+                <span>📸</span>
+                <span>गैलरी में फ़ोटो जोड़ें</span>
+              </button>
+            </div>
+
+            <!-- Current Gallery List (Reorder / Delete) -->
+            <div class="space-y-2.5">
+              <h5 class="font-bold text-xs uppercase tracking-wider text-stone-600">वर्तमान गैलरी फ़ोटो (हटाएं या क्रम बदलें)</h5>
+              <div id="admin-gallery-list" class="space-y-2.5">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Bottom Save & Publish Action Bar -->
+        <div class="bg-white border-t border-cream-300 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <button type="button" onclick="resetToDefaults()" class="px-4 py-2 rounded-full border border-cream-300 hover:bg-red-50 hover:text-red-700 text-stone-600 text-xs font-bold transition-colors">
+            डिफ़ॉल्ट रीसेट करें
+          </button>
+
+          <button type="button" id="save-publish-btn" onclick="saveAndPublishSettings()" class="inline-flex items-center gap-2 bg-maroon-800 hover:bg-maroon-900 text-cream-50 font-bold text-sm px-6 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all">
+            <span>💾</span>
+            <span>सेव और लाइव प्रकाशित करें (Save & Publish)</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT & FIREBASE CLOUD SYNC + ADMIN LOGIC            -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Default Configuration
     const DEFAULT_CONFIG = {
-      payment: {
-        upiId: "shrigausevaparivar@okicici",
-        payeeName: "Shri Gau Seva Parivar",
-        qrDataUrl: defaultQR()
-      },
-      contact: {
-        supportPhone: "+91 8306865537",
-        whatsappNumber: "918306865537",
-        email: "shrigausevaparivar@gmail.com"
-      },
-      sankalp: {
-        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Calf_in_meadow.jpg/640px-Calf_in_meadow.jpg",
-        conditionHi: "स्थिति: संरक्षित व पोषित बछड़ा",
-        conditionEn: "Condition: Protected & Nurtured Calf",
-        titleHi: "करुणा और संरक्षण का पहला कदम",
-        titleEn: "First Step of Compassion & Protection",
-        descHi: "यह परिवार हर उस व्यक्ति का है जो गौमाता के प्रति करुणा रखता है। आपका हर छोटा योगदान किसी गौमाता के लिए एक पूरा सुरक्षित दिन बन जाता है।",
-        descEn: "This family belongs to everyone who holds compassion for Gau Mata. Every small contribution becomes a full safe day for a cow."
-      },
+      upiId: '8306865537@upi',
+      payeeName: 'Shri Gau Seva Parivar',
+      qrMode: 'dynamic', // 'dynamic' or 'custom'
+      customQrImage: '',
+      supportPhone: '+91 8306865537',
+      whatsappPhone: '+91 8306865537',
+      email: 'shrigausevaparivar@gmail.com',
       gallery: [
         {
-          id: "g1",
-          image: makeIllustration("सेवकों के साथ गौसेवा", "प्रातःकालीन प्रकाश में सेवा • स्वस्थ गौवंश", "#fff3d6", "#f7d488", "#b85d19"),
-          conditionHi: "स्वस्थ व सक्रिय • प्रातः प्रकाश",
-          conditionEn: "Healthy & Active • Morning Light",
-          titleHi: "1. सेवकों के साथ प्रातःकालीन गौसेवा",
-          titleEn: "1. Morning Gau Seva with Sevaks",
-          descHi: "सेवक सुबह की पहली किरणों में गौमाता को सहलाते हुए और दैनिक देखभाल करते हुए।",
-          descEn: "Sevaks caring for Gau Mata in the first rays of morning sunlight."
+          id: 'g1',
+          tag: '01 • पोषण',
+          title: 'प्रातःकालीन हरा चारा सेवा',
+          url: 'https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=900&q=80'
         },
         {
-          id: "g2",
-          image: makeIllustration("सूर्य प्रकाश में गौवंश", "उज्ज्वल किरणें • शांत आश्रय", "#fff6df", "#f2c97d", "#9c4a12"),
-          conditionHi: "शांतिमय • स्वर्ण प्रकाश",
-          conditionEn: "Peaceful • Golden Prakash",
-          titleHi: "2. प्रातः प्रकाश में गौमाता दर्शन",
-          titleEn: "2. Gau Mata in Morning Prakash",
-          descHi: "सुबह के प्राकृतिक प्रकाश में गौशाला का शांत वातावरण और स्वस्थ गौवंश।",
-          descEn: "Serene shelter atmosphere and healthy cattle bathed in morning light."
+          id: 'g2',
+          tag: '02 • आश्रय',
+          title: 'शांत प्राकृतिक वातावरण',
+          url: 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=900&q=80'
         },
         {
-          id: "g3",
-          image: makeIllustration("हरा चारा सेवा", "ताज़ा चारा • पोषणयुक्त आहार", "#eef7e6", "#cbe7b5", "#2e6f2b"),
-          conditionHi: "उत्तम पोषण • हरा चारा",
-          conditionEn: "Well Nourished • Green Fodder",
-          titleHi: "3. सेवकों द्वारा हरा चारा वितरण",
-          titleEn: "3. Green Fodder Feeding by Sevaks",
-          descHi: "स्वयंसेवक प्रतिदिन ताज़ा हरा चारा, गुड़ और खनिज पोषण उपलब्ध कराते हैं।",
-          descEn: "Volunteers provide fresh green fodder, jaggery, and minerals daily."
+          id: 'g3',
+          tag: '03 • स्नेह',
+          title: 'बछड़ों का वात्सल्य व संरक्षण',
+          url: 'https://images.unsplash.com/photo-1596733430284-f7437764b1a9?auto=format&fit=crop&w=900&q=80'
         },
         {
-          id: "g4",
-          image: makeIllustration("चिकित्सा व मरहम-पट्टी", "घायल गौवंश उपचार • देखभाल", "#fff0e8", "#f7c7b0", "#b33a1e"),
-          conditionHi: "उपचाराधीन • स्वास्थ्य सुधार में",
-          conditionEn: "Under Treatment • Recovering",
-          titleHi: "4. घायल गौमाता की प्राथमिक चिकित्सा",
-          titleEn: "4. First Aid & Care for Injured Cow",
-          descHi: "सड़क या दुर्घटना में घायल गौवंश को सेवकों द्वारा समय पर दवा व मरहम-पट्टी।",
-          descEn: "Timely medication and dressing for cattle injured in accidents."
-        },
-        {
-          id: "g5",
-          image: makeIllustration("वृद्ध गौमाता सेवा", "सम्मानजनक आश्रय • विशेष ध्यान", "#fbf3e4", "#e8d2ab", "#7d4e1d"),
-          conditionHi: "वृद्ध अवस्था • विशेष देखभाल",
-          conditionEn: "Senior Cow • Special Care",
-          titleHi: "5. वृद्ध गौमाता का सम्मान व सेवा",
-          titleEn: "5. Care & Respect for Senior Cows",
-          descHi: "उम्रदराज़ गौमाताओं को नरम बिछौना, सुपाच्य आहार और स्नेहपूर्ण देखभाल।",
-          descEn: "Soft bedding, easily digestible feed, and loving care for elderly cows."
-        },
-        {
-          id: "g6",
-          image: makeIllustration("बछड़ा पालन व प्रकाश", "नवजात/छोटा बछड़ा • सुरक्षित छाया", "#fff7e2", "#f6d794", "#b85d19"),
-          conditionHi: "संरक्षित • ऊर्जावान बछड़ा",
-          conditionEn: "Protected • Energetic Calf",
-          titleHi: "6. बछड़े की देखभाल व सूर्य प्रकाश",
-          titleEn: "6. Calf Care & Sunlight",
-          descHi: "छोटे बछड़ों को पोषण, स्वच्छता और सुबह की धूप का लाभ दिया जाता है।",
-          descEn: "Calves receive nutrition, hygiene, and beneficial morning sunlight."
-        },
-        {
-          id: "g7",
-          image: makeIllustration("स्वच्छ पेयजल व्यवस्था", "साफ़ जल • स्वच्छ कुंड", "#e8f4fa", "#bce0f2", "#1c6b8c"),
-          conditionHi: "हाइड्रेटेड • स्वच्छ जल उपलब्ध",
-          conditionEn: "Hydrated • Clean Water",
-          titleHi: "7. सेवकों द्वारा स्वच्छ जल सेवा",
-          titleEn: "7. Clean Drinking Water Service",
-          descHi: "गर्मी व हर मौसम में स्वच्छ व ताज़ा पानी की नियमित व्यवस्था।",
-          descEn: "Regular supply of clean, fresh drinking water across all seasons."
-        },
-        {
-          id: "g8",
-          image: makeIllustration("गौशाला सफ़ाई व स्वच्छता", "स्वच्छ परिसर • रोग मुक्त वातावरण", "#eef8f0", "#c3e6cb", "#286b38"),
-          conditionHi: "स्वच्छ वातावरण • सुरक्षित शेड",
-          conditionEn: "Clean Shelter • Hygienic",
-          titleHi: "8. सेवकों द्वारा गोबर-गौशाला सफ़ाई",
-          titleEn: "8. Shed Hygiene by Sevaks",
-          descHi: "सेवकों के सहयोग से नियमित सफ़ाई व कीटाणुशोधन से संक्रमण से बचाव।",
-          descEn: "Regular cleaning and sanitation by sevaks prevent infections."
-        },
-        {
-          id: "g9",
-          image: makeIllustration("प्रातः आरती व प्रकाश", "आध्यात्मिक शांति • भोर का प्रकाश", "#fff2d9", "#f2c46d", "#9e470e"),
-          conditionHi: "शांत • प्रातःकालीन वातावरण",
-          conditionEn: "Calm • Dawn Prakash",
-          titleHi: "9. प्रातःकाल के प्रकाश में गौ सेवा",
-          titleEn: "9. Gau Seva in Dawn Light",
-          descHi: "सूर्योदय के प्रकाश में गौशाला का शांत व पवित्र वातावरण।",
-          descEn: "Peaceful and sacred shelter ambience in the glow of sunrise."
-        },
-        {
-          id: "g10",
-          image: makeIllustration("पशु चिकित्सक परामर्श", "नियमित जांच • टीकाकरण", "#edf4fc", "#c2daf5", "#24588a"),
-          conditionHi: "नियमित जांच • स्वस्थ स्थिति",
-          conditionEn: "Routine Checkup • Healthy",
-          titleHi: "10. स्वास्थ्य परीक्षण व देखरेख",
-          titleEn: "10. Health Checkup & Monitoring",
-          descHi: "गौवंश के स्वास्थ्य की नियमित जांच और आवश्यकतानुसार उपचार।",
-          descEn: "Routine health monitoring and medical care as needed."
-        },
-        {
-          id: "g11",
-          image: makeIllustration("स्वयंसेवक व ग्रामीण सहयोग", "सामूहिक सेवा • एकजुट परिवार", "#fdf2e2", "#f0cfa0", "#8f4510"),
-          conditionHi: "सक्रिय सहयोग • सामुदायिक सेवा",
-          conditionEn: "Active Support • Community",
-          titleHi: "11. सेवकों और समाज का सहयोग",
-          titleEn: "11. Community & Sevak Unity",
-          descHi: "स्थानीय सेवकों और दानदाताओं के साथ मिलकर निरंतर गौसेवा।",
-          descEn: "Ongoing gau seva made possible by local sevaks and supporters."
-        },
-        {
-          id: "g12",
-          image: makeIllustration("संध्या प्रकाश व विश्राम", "सुरक्षित रात्रि आश्रय • साँझ का प्रकाश", "#faece0", "#e6be9a", "#7a3b14"),
-          conditionHi: "विश्रामरत • सुरक्षित आश्रय",
-          conditionEn: "Resting • Safe Shelter",
-          titleHi: "12. साँझ के प्रकाश में सुरक्षित विश्राम",
-          titleEn: "12. Safe Rest in Evening Light",
-          descHi: "दिन भर की सेवा के बाद गौवंश का सुरक्षित व शांत विश्राम।",
-          descEn: "Peaceful and protected evening rest after daily care."
+          id: 'g4',
+          tag: '04 • समर्पण',
+          title: 'निरंतर सेवा और करुणा',
+          url: 'https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=900&q=80'
         }
       ]
     };
 
-    function loadConfig() {
+    const STORAGE_KEY = 'shri_gau_seva_parivar_cfg_v1';
+    window.siteConfig = loadLocalConfig();
+    let adminGalleryDraft = [];
+    let adminCustomQrDraft = '';
+    let isAdminLoggedIn = false;
+
+    // Firestore references
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'shri-gau-seva-parivar';
+
+    function loadLocalConfig() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_CONFIG);
-        const parsed = JSON.parse(raw);
-        return {
-          payment: { ...DEFAULT_CONFIG.payment, ...(parsed.payment || {}) },
-          contact: { ...DEFAULT_CONFIG.contact, ...(parsed.contact || {}) },
-          sankalp: { ...DEFAULT_CONFIG.sankalp, ...(parsed.sankalp || {}) },
-          gallery: Array.isArray(parsed.gallery) && parsed.gallery.length ? parsed.gallery : structuredClone(DEFAULT_CONFIG.gallery)
-        };
-      } catch {
-        return structuredClone(DEFAULT_CONFIG);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_CONFIG, ...parsed, gallery: Array.isArray(parsed.gallery) && parsed.gallery.length ? parsed.gallery : DEFAULT_CONFIG.gallery };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
+
+    function saveLocalConfig(cfg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      } catch (e) {}
+    }
+
+    // Initialize Firebase if environment config is available
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+
+          if (currentUser && db) {
+            const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_settings', 'main');
+            onSnapshot(settingsDocRef, (snap) => {
+              if (snap.exists()) {
+                const cloudData = snap.data();
+                window.siteConfig = {
+                  ...DEFAULT_CONFIG,
+                  ...cloudData,
+                  gallery: Array.isArray(cloudData.gallery) && cloudData.gallery.length ? cloudData.gallery : DEFAULT_CONFIG.gallery
+                };
+                saveLocalConfig(window.siteConfig);
+                applySiteConfigToDOM();
+              }
+            }, (err) => {
+              console.warn('Cloud sync listener fallback to local:', err);
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('Using local storage persistence mode:', err);
       }
     }
 
-    let currentLang = "hi";
-    let selectedAmount = 1100;
-    const cfg = loadConfig();
+    // Helper: Clean phone digits for WhatsApp URL (e.g., "+91 8306865537" -> "918306865537")
+    function getCleanWaNumber(numStr) {
+      const digits = (numStr || '918306865537').replace(/\D/g, '');
+      return digits.length === 10 ? '91' + digits : digits;
+    }
 
-    const PANCH_DATA = [
-      { hiT: "1. ग्रास / चारा सेवा", enT: "1. Fodder Seva", hiD: "हरा चारा, भूसा व पौष्टिक आहार", enD: "Green fodder, hay & nutritious feed" },
-      { hiT: "2. चिकित्सा सेवा", enT: "2. Medical Seva", hiD: "बीमार व घायल गौवंश का उपचार", enD: "Treatment for sick & injured cattle" },
-      { hiT: "3. आश्रय सेवा", enT: "3. Shelter Seva", hiD: "धूप, वर्षा व सर्दी से सुरक्षित शेड", enD: "Safe shelter from sun, rain & cold" },
-      { hiT: "4. वृद्ध व अपंग सेवा", enT: "4. Senior & Disabled Care", hiD: "असहाय गौवंश की विशेष देखभाल", enD: "Dedicated care for elderly & weak" },
-      { hiT: "5. स्वच्छता व जल सेवा", enT: "5. Water & Hygiene", hiD: "स्वच्छ पेयजल व साफ गौशाला", enD: "Clean drinking water & hygiene" }
-    ];
+    // Apply current siteConfig across the entire webpage
+    window.applySiteConfigToDOM = function() {
+      const cfg = window.siteConfig;
 
-    function renderAll() {
-      const isHi = currentLang === "hi";
-      document.documentElement.lang = isHi ? "hi" : "en";
-      document.getElementById("btnHi").classList.toggle("active", isHi);
-      document.getElementById("btnEn").classList.toggle("active", !isHi);
+      // 1. Update UPI ID text & QR
+      const upiEl = document.getElementById('upi-id-text');
+      if (upiEl) upiEl.textContent = cfg.upiId;
+      if (typeof window.updateQRCode === 'function') {
+        window.updateQRCode();
+      }
 
-      document.getElementById("brandName").textContent = isHi ? "श्री गौ सेवा परिवार" : "Shri Gau Seva Parivar";
-      document.getElementById("navSankalp").textContent = isHi ? "01 संकल्प" : "01 Sankalp";
-      document.getElementById("navGallery").textContent = isHi ? "गौशाला झलक" : "Gallery";
-      document.getElementById("navDonate").textContent = isHi ? "दान" : "Donate";
-      document.getElementById("navContact").textContent = isHi ? "संपर्क" : "Contact";
-      document.getElementById("topDonateBtn").textContent = isHi ? "❤ दान करें" : "❤ Donate";
+      // 2. Update Support Phone, WhatsApp links, and Email across the site
+      const cleanWa = getCleanWaNumber(cfg.whatsappPhone);
+      const telHref = `tel:${cfg.supportPhone.replace(/\s+/g, '')}`;
+      const defaultWaMsg = encodeURIComponent('जय गौमाता! मैं श्री गौ सेवा परिवार से जुड़ना चाहता/चाहती हूँ।');
+      const waBaseUrl = `https://wa.me/${cleanWa}?text=${defaultWaMsg}`;
 
-      document.getElementById("heroTag").textContent = isHi ? "गौ सेवा • गौ रक्षा • गौ सम्मान" : "Gau Seva • Gau Raksha • Gau Samman";
-      document.getElementById("heroTitle").innerHTML = isHi
-        ? 'गौ सेवा ही <span>सच्ची ईश्वर सेवा</span> है।'
-        : 'Serving Gau Mata is <span>True Service to God</span>.';
-      document.getElementById("heroSub").textContent = isHi
-        ? "निराश्रित, बीमार और वृद्ध गौमाताओं के लिए पौष्टिक चारा, चिकित्सा, प्रातःकालीन प्रकाश में सेवा और सुरक्षित आश्रय — आपके सहयोग से हर दिन।"
-        : "Nutritious fodder, medical care, service in morning light, and safe shelter for destitute, sick, and elderly cattle — every day with your support.";
-      document.getElementById("heroDonateBtn").textContent = isHi ? "गौ सेवा में दान करें" : "Donate for Gau Seva";
-      document.getElementById("heroGalleryBtn").textContent = isHi ? "12 सेवा फ़ोटो देखें" : "View 12 Seva Photos";
+      const contactPhoneDisp = document.getElementById('contact-phone-display');
+      if (contactPhoneDisp) {
+        contactPhoneDisp.textContent = cfg.supportPhone;
+        contactPhoneDisp.href = telHref;
+      }
 
-      document.getElementById("shlokMeaning").textContent = isHi
-        ? "गाय सम्पूर्ण विश्व की माता है — करुणा और सेवा का आधार।"
-        : "The cow is the mother of the entire world — foundation of compassion and seva.";
-      document.getElementById("st1").textContent = isHi ? "संकल्प" : "Sankalp";
-      document.getElementById("st2").textContent = isHi ? "सेवा झलक" : "Seva Photos";
-      document.getElementById("st3").textContent = isHi ? "गौ सेवा में" : "To Gau Seva";
+      const contactWaDisp = document.getElementById('contact-wa-display');
+      if (contactWaDisp) contactWaDisp.textContent = cfg.whatsappPhone;
 
-      // 01 Sankalp
-      document.getElementById("sankalpHeading").textContent = isHi ? "01 हमारा संकल्प" : "01 Our Sankalp";
-      document.getElementById("sankalpSub").textContent = isHi
-        ? "हर निराश्रित गौवंश को सुरक्षित जीवन, सम्मान और समय पर उपचार देना हमारा संकल्प है।"
-        : "Our pledge is to give every destitute cow safe life, dignity, and timely care.";
-      const sImg = document.getElementById("sankalpImg");
-      sImg.src = cfg.sankalp.image || DEFAULT_CONFIG.sankalp.image;
-      sImg.onerror = () => { sImg.src = DEFAULT_CONFIG.sankalp.image; };
-      document.getElementById("sankalpCondition").textContent = isHi ? cfg.sankalp.conditionHi : cfg.sankalp.conditionEn;
-      document.getElementById("sankalpTitle").textContent = isHi ? cfg.sankalp.titleHi : cfg.sankalp.titleEn;
-      document.getElementById("sankalpDesc").textContent = isHi ? cfg.sankalp.descHi : cfg.sankalp.descEn;
-      document.getElementById("sankalpCta").textContent = isHi ? "संकल्प में योगदान दें" : "Contribute to Sankalp";
+      const contactWaBtn = document.getElementById('contact-wa-btn');
+      if (contactWaBtn) contactWaBtn.href = `https://wa.me/${cleanWa}`;
 
-      // Panch Seva
-      document.getElementById("panchHeading").textContent = isHi ? "पंच सेवा" : "Panch Seva";
-      document.getElementById("panchSub").textContent = isHi ? "गौशाला में दैनिक सेवा के पाँच प्रमुख स्तंभ" : "Five core pillars of daily shelter care";
-      document.getElementById("panchList").innerHTML = PANCH_DATA.map(p => `
-        <div class="panch-card">
-          <h3>${isHi ? p.hiT : p.enT}</h3>
-          <p>${isHi ? p.hiD : p.enD}</p>
-        </div>
-      `).join("");
+      const floatingWaBtn = document.getElementById('floating-wa-btn');
+      if (floatingWaBtn) floatingWaBtn.href = waBaseUrl;
 
-      // 12 Gallery Photos
-      document.getElementById("galleryHeading").textContent = isHi
-        ? `गौशाला की झलक — ${cfg.gallery.length} सेवा चित्र`
-        : `Gaushala Glimpse — ${cfg.gallery.length} Seva Photos`;
-      document.getElementById("gallerySub").textContent = isHi
-        ? "सेवकों (लोगों) के साथ गौसेवा, प्रातःकाल के प्रकाश में गौवंश और प्रत्येक चित्र की स्थिति व विवरण"
-        : "Gau seva with sevaks, cattle in morning prakash, and condition & description for every photo";
-
-      const grid = document.getElementById("galleryGrid");
-      grid.innerHTML = "";
-      cfg.gallery.forEach((item, idx) => {
-        const cond = isHi ? item.conditionHi : item.conditionEn;
-        const title = isHi ? item.titleHi : item.titleEn;
-        const desc = isHi ? item.descHi : item.descEn;
-        const fallback = DEFAULT_CONFIG.gallery[idx % DEFAULT_CONFIG.gallery.length].image;
-
-        const card = document.createElement("div");
-        card.className = "photo-card";
-        card.onclick = () => openLightbox(item.image || fallback, cond, title, desc);
-
-        const img = document.createElement("img");
-        img.className = "photo-thumb";
-        img.src = item.image || fallback;
-        img.alt = title;
-        img.onerror = () => { img.src = fallback; };
-
-        const body = document.createElement("div");
-        body.className = "photo-body";
-        body.innerHTML = `
-          <div><span class="cond-badge" style="margin-bottom:4px;">${escapeHtml(cond)}</span></div>
-          <div class="photo-title">${escapeHtml(title)}</div>
-          <div class="photo-desc">${escapeHtml(desc)}</div>
-        `;
-
-        card.appendChild(img);
-        card.appendChild(body);
-        grid.appendChild(card);
+      // Update Header & Hero WhatsApp buttons
+      document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+        if (link.id !== 'contact-wa-btn' && link.id !== 'floating-wa-btn') {
+          link.href = waBaseUrl;
+        }
       });
 
-      // Payment & Contact
-      document.getElementById("donateHeading").textContent = isHi ? "दान • DAAN" : "Donate • DAAN";
-      document.getElementById("donateSub").textContent = isHi
-        ? "राशि चुनें और किसी भी UPI ऐप से QR कोड स्कैन या UPI ID द्वारा सीधे दान करें।"
-        : "Choose an amount and donate directly by scanning QR or using the UPI ID.";
-      document.getElementById("chooseAmtLbl").textContent = isHi ? "दान राशि चुनें (₹):" : "Choose Donation Amount (₹):";
-      document.getElementById("selectedAmtText").textContent = (isHi ? "चयनित राशि: ₹" : "Selected Amount: ₹") + selectedAmount.toLocaleString("en-IN");
-      document.getElementById("qrImg").src = cfg.payment.qrDataUrl || defaultQR();
-      document.getElementById("payeeName").textContent = cfg.payment.payeeName || "Shri Gau Seva Parivar";
-      document.getElementById("upiIdDisplay").textContent = cfg.payment.upiId || "shrigausevaparivar@okicici";
+      const contactEmailDisp = document.getElementById('contact-email-display');
+      if (contactEmailDisp) {
+        contactEmailDisp.textContent = cfg.email;
+        contactEmailDisp.href = `mailto:${cfg.email}`;
+      }
 
-      const phone = cfg.contact.supportPhone || "+91 8306865537";
-      const wa = (cfg.contact.whatsappNumber || "918306865537").replace(/\D/g, "");
-      const email = cfg.contact.email || "shrigausevaparivar@gmail.com";
+      const footerPhoneLink = document.getElementById('footer-phone-link');
+      const footerPhoneText = document.getElementById('footer-phone-text');
+      if (footerPhoneLink && footerPhoneText) {
+        footerPhoneLink.href = telHref;
+        footerPhoneText.textContent = cfg.supportPhone;
+      }
 
-      document.getElementById("supportPhoneLink").textContent = phone;
-      document.getElementById("supportPhoneLink").href = "tel:" + phone.replace(/\s+/g, "");
-      document.getElementById("whatsappLink").textContent = "+" + wa;
-      document.getElementById("whatsappLink").href = "https://wa.me/" + wa;
-      document.getElementById("emailLink").textContent = email;
-      document.getElementById("emailLink").href = "mailto:" + email;
+      const footerEmailLink = document.getElementById('footer-email-link');
+      const footerEmailText = document.getElementById('footer-email-text');
+      if (footerEmailLink && footerEmailText) {
+        footerEmailLink.href = `mailto:${cfg.email}`;
+        footerEmailText.textContent = cfg.email;
+      }
+
+      // 3. Render Dynamic Gallery
+      renderGallery();
+    };
+
+    // Render Gallery Grid
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+      const photos = window.siteConfig.gallery || [];
+
+      grid.innerHTML = photos.map((item, idx) => `
+        <div onclick="openLightbox('${item.url.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}')"
+             class="group relative rounded-3xl overflow-hidden aspect-[4/4.5] cursor-pointer shadow-md border border-cream-300 bg-cream-200">
+          <img
+            src="${item.url}"
+            alt="${item.title}"
+            onerror="this.onerror=null; this.src='https://placehold.co/600x680/8B261D/FDFBF7?text=%E0%A4%97%E0%A5%8C+%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE';"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-90"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <span class="text-xs text-saffron-400 font-semibold">${item.tag || `0${idx + 1} • दर्शन`}</span>
+            <h3 class="font-serifHindi text-lg font-bold">${item.title}</h3>
+          </div>
+        </div>
+      `).join('');
     }
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    // Compress Image File to Base64 Data URL via Canvas
+    function compressImageToDataURL(file, maxWidth = 800, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
-    function setLang(lang) {
+    // =========================================================
+    // ADMIN MODAL & AUTHENTICATION CONTROLS
+    // =========================================================
+    window.openAdminModal = function() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (isAdminLoggedIn) {
+        showAdminDashboard();
+      } else {
+        document.getElementById('admin-login-view').classList.remove('hidden');
+        document.getElementById('admin-dashboard-view').classList.add('hidden');
+        document.getElementById('admin-logout-btn').classList.add('hidden');
+        document.getElementById('admin-login-error').classList.add('hidden');
+      }
+    };
+
+    window.closeAdminModal = function() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.toggleAdminPassword = function() {
+      const inp = document.getElementById('admin-pass-input');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    };
+
+    window.handleAdminLogin = function(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-email-input').value.trim().toLowerCase();
+      const pass = document.getElementById('admin-pass-input').value;
+
+      if (email === 'shrigausevaparivar@gmail.com' && pass === 'Neeraj@9530') {
+        isAdminLoggedIn = true;
+        document.getElementById('admin-login-error').classList.add('hidden');
+        showAdminDashboard();
+        window.showToast('एडमिन लॉगिन सफल रहा!');
+      } else {
+        document.getElementById('admin-login-error').classList.remove('hidden');
+      }
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-cream-200/80">
+        <p>© 2026 Shri Gau Seva Parivar सर्वाधिकार सुरक्षित</p>
+        <p class="font-serifHindi text-base font-bold text-saffron-400">॥ जय गौमाता ॥</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom-Right WhatsApp Button ("बात करें") -->
+  <a id="floating-wa-btn" href="https://wa.me/918306865537?text=%E0%A4%9C%E0%A4%AF%20%E0%A4%97%E0%A5%8C%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE!%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%97%E0%A5%8C%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%20%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%20%E0%A4%B8%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%A4%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A4%BE/%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4"
+     target="_blank" rel="noopener noreferrer"
+     class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 bg-forest-600 hover:bg-forest-700 text-white font-bold text-sm px-5 py-3.5 rounded-full shadow-xl shadow-forest-700/30 hover:scale-105 transition-all animate-float">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+    <span data-i18n="floatChat">बात करें</span>
+  </a>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT & CLOUD LIVE SYNC READER (PUBLIC SITE)        -->
+  <!-- ========================================================= -->
+  <script>
+    // Reliable offline-safe SVG artwork generator for cow/gaushala fallback
+    window.getCowFallbackSVG = function(labelText = 'श्री गौ सेवा परिवार', bgHex = '#8B261D') {
+      const safeLabel = String(labelText || 'गौ सेवा दर्शन').replace(/[<>&'"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 880" width="800" height="880">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bgHex}"/>
+            <stop offset="100%" stop-color="#3D130D"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="50%" cy="35%" r="55%">
+            <stop offset="0%" stop-color="#E09F3E" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#E09F3E" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="880" fill="url(#bgGrad)"/>
+        <rect width="800" height="880" fill="url(#sunGlow)"/>
+        <circle cx="400" cy="340" r="190" fill="none" stroke="#F2E9D8" stroke-width="2" stroke-dasharray="6 8" opacity="0.5"/>
+        <circle cx="400" cy="340" r="145" fill="#FDFBF7" fill-opacity="0.12" stroke="#E09F3E" stroke-width="2"/>
+        <text x="400" y="370" text-anchor="middle" font-family="serif" font-size="115" fill="#E09F3E" font-weight="bold">ॐ</text>
+        <text x="400" y="595" text-anchor="middle" font-family="sans-serif" font-size="34" fill="#FDFBF7" font-weight="bold">${safeLabel}</text>
+        <text x="400" y="645" text-anchor="middle" font-family="serif" font-size="24" fill="#E09F3E">गावो विश्वस्य मातरः • श्री गौ सेवा परिवार</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    };
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const DEFAULT_CONFIG = {
+      upiId: '8306865537@upi',
+      payeeName: 'Shri Gau Seva Parivar',
+      qrMode: 'dynamic',
+      customQrImage: '',
+      supportPhone: '+91 8306865537',
+      whatsappPhone: '+91 8306865537',
+      email: 'shrigausevaparivar@gmail.com',
+      gallery: [
+        {
+          id: 'g1',
+          tag: '01 • पोषण',
+          title: 'प्रातःकालीन हरा चारा सेवा',
+          url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Gir_cow_01.jpg/800px-Gir_cow_01.jpg'
+        },
+        {
+          id: 'g2',
+          tag: '02 • आश्रय',
+          title: 'शांत प्राकृतिक वातावरण',
+          url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Sahiwal_cow_in_India.jpg/800px-Sahiwal_cow_in_India.jpg'
+        },
+        {
+          id: 'g3',
+          tag: '03 • स्नेह',
+          title: 'बछड़ों का वात्सल्य व संरक्षण',
+          url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Calf_in_India.jpg/800px-Calf_in_India.jpg'
+        },
+        {
+          id: 'g4',
+          tag: '04 • समर्पण',
+          title: 'निरंतर सेवा और करुणा',
+          url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Cow_female_black_white.jpg/800px-Cow_female_black_white.jpg'
+        }
+      ]
+    };
+
+    const STORAGE_KEY = 'sgsp_site_config_v1';
+    window.siteConfig = loadLocalConfig();
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'shri-gau-seva-parivar';
+
+    function sanitizeGalleryList(list) {
+      if (!Array.isArray(list) || !list.length) return DEFAULT_CONFIG.gallery;
+      return list.map((item, idx) => {
+        const fallbackItem = DEFAULT_CONFIG.gallery[idx % DEFAULT_CONFIG.gallery.length];
+        // Automatically upgrade legacy broken Unsplash URLs to verified Wikimedia URLs
+        const isLegacyUnsplash = typeof item.url === 'string' && item.url.includes('images.unsplash.com');
+        return {
+          ...item,
+          url: (!item.url || isLegacyUnsplash) ? fallbackItem.url : item.url
+        };
+      });
+    }
+
+    function loadLocalConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('sgsp_admin_settings_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_CONFIG,
+            ...parsed,
+            gallery: sanitizeGalleryList(parsed.gallery)
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
+
+    function saveLocalConfig(cfg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      } catch (e) {}
+    }
+
+    // Listen for live updates from admin.html in other tabs via storage event
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY || e.key === 'sgsp_admin_settings_v1') {
+        window.siteConfig = loadLocalConfig();
+        applySiteConfigToDOM();
+      }
+    });
+
+    // Initialize Cloud Listener
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+
+          if (currentUser && db) {
+            const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'gauseva_site_settings', 'main_config');
+            onSnapshot(settingsDocRef, (snap) => {
+              if (snap.exists()) {
+                const cloudData = snap.data();
+                window.siteConfig = {
+                  ...DEFAULT_CONFIG,
+                  ...cloudData,
+                  gallery: sanitizeGalleryList(cloudData.gallery)
+                };
+                saveLocalConfig(window.siteConfig);
+                applySiteConfigToDOM();
+              }
+            }, (err) => {
+              console.warn('Cloud sync listener fallback to local:', err);
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('Using local storage persistence mode:', err);
+      }
+    }
+
+    function getCleanWaNumber(numStr) {
+      const digits = (numStr || '918306865537').replace(/\D/g, '');
+      return digits.length === 10 ? '91' + digits : digits;
+    }
+
+    window.applySiteConfigToDOM = function() {
+      const cfg = window.siteConfig;
+
+      // 1. Update UPI ID & QR
+      const upiEl = document.getElementById('upi-id-text');
+      if (upiEl) upiEl.textContent = cfg.upiId;
+      if (typeof window.updateQRCode === 'function') {
+        window.updateQRCode();
+      }
+
+      // 2. Update Support Phone, WhatsApp links, and Email
+      const cleanWa = getCleanWaNumber(cfg.whatsappPhone);
+      const telHref = `tel:${cfg.supportPhone.replace(/\s+/g, '')}`;
+      const defaultWaMsg = encodeURIComponent('जय गौमाता! मैं श्री गौ सेवा परिवार से जुड़ना चाहता/चाहती हूँ।');
+      const waBaseUrl = `https://wa.me/${cleanWa}?text=${defaultWaMsg}`;
+
+      const contactPhoneDisp = document.getElementById('contact-phone-display');
+      if (contactPhoneDisp) {
+        contactPhoneDisp.textContent = cfg.supportPhone;
+        contactPhoneDisp.href = telHref;
+      }
+
+      const contactWaDisp = document.getElementById('contact-wa-display');
+      if (contactWaDisp) contactWaDisp.textContent = cfg.whatsappPhone;
+
+      const contactWaBtn = document.getElementById('contact-wa-btn');
+      if (contactWaBtn) contactWaBtn.href = `https://wa.me/${cleanWa}`;
+
+      const floatingWaBtn = document.getElementById('floating-wa-btn');
+      if (floatingWaBtn) floatingWaBtn.href = waBaseUrl;
+
+      document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+        if (link.id !== 'contact-wa-btn' && link.id !== 'floating-wa-btn') {
+          link.href = waBaseUrl;
+        }
+      });
+
+      const contactEmailDisp = document.getElementById('contact-email-display');
+      if (contactEmailDisp) {
+        contactEmailDisp.textContent = cfg.email;
+        contactEmailDisp.href = `mailto:${cfg.email}`;
+      }
+
+      const footerPhoneLink = document.getElementById('footer-phone-link');
+      const footerPhoneText = document.getElementById('footer-phone-text');
+      if (footerPhoneLink && footerPhoneText) {
+        footerPhoneLink.href = telHref;
+        footerPhoneText.textContent = cfg.supportPhone;
+      }
+
+      const footerEmailLink = document.getElementById('footer-email-link');
+      const footerEmailText = document.getElementById('footer-email-text');
+      if (footerEmailLink && footerEmailText) {
+        footerEmailLink.href = `mailto:${cfg.email}`;
+        footerEmailText.textContent = cfg.email;
+      }
+
+      // 3. Render Dynamic Gallery
+      renderGallery();
+    };
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+      const photos = window.siteConfig.gallery || [];
+      const fallbackColors = ['#2D6A4F', '#8B261D', '#B45309', '#5E1812'];
+
+      grid.innerHTML = photos.map((item, idx) => {
+        const bgHex = fallbackColors[idx % fallbackColors.length];
+        const safeTitle = (item.title || 'गौ सेवा दर्शन').replace(/'/g, "\\'");
+        return `
+        <div onclick="openLightbox('${item.url.replace(/'/g, "\\'")}', '${safeTitle}')"
+             class="group relative rounded-3xl overflow-hidden aspect-[4/4.5] cursor-pointer shadow-md border border-cream-300 bg-cream-200">
+          <img
+            src="${item.url}"
+            alt="${item.title}"
+            loading="lazy"
+            onerror="this.onerror=null; this.src=window.getCowFallbackSVG('${safeTitle}', '${bgHex}');"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-90"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <span class="text-xs text-saffron-400 font-semibold">${item.tag || `0${idx + 1} • दर्शन`}</span>
+            <h3 class="font-serifHindi text-lg font-bold">${item.title}</h3>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    // Apply immediately on page load
+    applySiteConfigToDOM();
+    initCloudSync();
+  </script>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE UI SCRIPT: Language, Dynamic QR, WhatsApp     -->
+  <!-- ========================================================= -->
+  <script>
+    let currentLang = 'hi';
+    let selectedSeva = 'हरा चारा सेवा';
+    let selectedAmount = 251;
+
+    const translations = {
+      hi: {
+        brandName: 'श्री गौ सेवा परिवार',
+        navAbout: 'परिचय',
+        navSeva: 'सेवा',
+        navDaan: 'दान',
+        navGallery: 'झलक',
+        navContact: 'संपर्क',
+        navChat: 'बात करें',
+        pill1: 'गौ सेवा',
+        pill2: 'गौ रक्षा',
+        pill3: 'गौ सम्मान',
+        heroTitle: 'गौ सेवा ही सच्ची ईश्वर सेवा है।',
+        heroSub: 'निराश्रित, बीमार और वृद्ध गौमाताओं के लिए चारा, चिकित्सा और सुरक्षित आश्रय – आपके सहयोग से, हर दिन।',
+        hl1: 'हरा चारा',
+        hl2: 'चिकित्सा',
+        hl3: 'आश्रय',
+        ctaDonate: 'गौ सेवा में दान करें',
+        ctaWhatsapp: 'WhatsApp पर बात करें',
+        shlokaMeaning: 'गौमाता सम्पूर्ण विश्व की माता हैं — उनकी सेवा से समस्त सृष्टि का कल्याण होता है।',
+        sankalpBadge: 'करुणा और समर्पण',
+        sankalpImgCaption: 'हर निराश्रित गौवंश को प्रेम, पोषण और सम्मानजनक जीवन देना ही हमारा धर्म है।',
+        sankalpEyebrow: 'हमारा परिचय एवं उद्देश्य',
+        sankalpTitle: 'हमारा संकल्प',
+        sankalpP1: 'श्री गौ सेवा परिवार केवल एक संस्था नहीं, बल्कि गौभक्तों का एक संवेदनशील परिवार है जो सड़कों पर भटकती निराश्रित, दुर्घटनाग्रस्त, बीमार और वृद्ध गौमाताओं की निस्वार्थ सेवा के लिए समर्पित है।',
+        sankalpP2: 'हमारा संकल्प है कि किसी भी गौमाता को भूख, प्यास या उपचार के अभाव में कष्ट न सहना पड़े। समाज के सहयोग और पारदर्शी व्यवस्था के माध्यम से प्रत्येक गौवंश को स्वच्छ आवास, ताज़ा हरा चारा और समय पर पशु-चिकित्सा उपलब्ध कराई जाती है।',
+        stat1: 'गौमाता की दैनिक सेवा',
+        stat2: 'दिन निरंतर चारा व जल',
+        stat3: 'पारदर्शी गौ सेवा उपयोग',
+        panchTitle: 'पंच सेवा',
+        panchSubtitle: 'यह परिवार हर उस व्यक्ति का है जो गौमाता के प्रति करुणा रखता है। आपका हर छोटा योगदान किसी गौमाता के लिए एक पूरा दिन बन जाता है।',
+        seva1Title: 'हरा चारा एवं पौष्टिक आहार',
+        seva1Desc: 'प्रतिदिन ताज़ा हरा चारा, भूसा, गुड़, खली और पौष्टिक आहार की व्यवस्था ताकि प्रत्येक गौमाता स्वस्थ और ऊर्जावान रहे।',
+        seva2Title: 'आकस्मिक चिकित्सा एवं उपचार',
+        seva2Desc: 'सड़क दुर्घटना में घायल या बीमार गौवंश के लिए त्वरित प्राथमिक उपचार, दवाइयाँ, मरहम-पट्टी और अनुभवी पशु चिकित्सकों की देखरेख।',
+        seva3Title: 'सुरक्षित आश्रय एवं गौशाला',
+        seva3Desc: 'सर्दी, गर्मी और बरसात से बचाव के लिए हवादार टीन शेड, स्वच्छ पेयजल और शांत प्राकृतिक वातावरण में सुरक्षित आश्रय।',
+        seva4Title: 'वृद्ध एवं निराश्रित गौ संरक्षण',
+        seva4Desc: 'दूध देना बंद करने के बाद छोड़ दी गई वृद्ध एवं अशक्त गौमाताओं को आजीवन स्नेह, सम्मान और विशेष देखभाल प्रदान करना।',
+        seva5Title: 'गौ वंश संवर्धन एवं जन-जागरूकता',
+        seva5Desc: 'भारतीय देशी गौवंश के महत्व, पंचगव्य उपयोग और समाज में गौ-रक्षा के प्रति संवेदनशीलता जगाने हेतु निरंतर अभियान व स्वयंसेवा।',
+        sevaBtn: 'सेवा चुनें →',
+        joinVolunteer: 'स्वयंसेवक बनें →',
+        daanTitle: 'गौ सेवा में सहयोग करें',
+        daanSubtitle: 'राशि और सेवा चुनें, फिर किसी भी UPI ऐप से QR स्कैन करें।',
+        step1Label: '1. सेवा का प्रकार चुनें:',
+        step2Label: '2. सहयोग राशि चुनें या दर्ज करें (₹):',
+        donorNameLabel: 'आपका शुभ नाम (रसीद / WhatsApp सूचना हेतु - वैकल्पिक)',
+        payUpiAppBtn: 'UPI ऐप से सीधे भुगतान करें',
+        confirmWaBtn: 'मैंने दान कर दिया (WhatsApp सूचना)',
+        galleryTitle: 'गौशाला की झलक',
+        peaceQuote: '“शांति, स्नेह और सेवा”',
+        contactTitle: 'संपर्क',
+        contactSub: 'दान, स्वयंसेवा या गौशाला दर्शन — कुछ भी पूछना हो, सीधे WhatsApp या ईमेल करें।',
+        formHeading: 'सीधा संदेश भेजें',
+        formSub: 'अपना विवरण भरें — आपका संदेश सीधे हमारे सेवा परिवार के WhatsApp पर खुल जाएगा।',
+        formName: 'आपका नाम *',
+        formPhone: 'मोबाइल नंबर *',
+        formTopic: 'विषय चुनें',
+        formMsg: 'आपका संदेश *',
+        formSubmit: 'WhatsApp पर संदेश भेजें →',
+        footerDesc: 'गाय सम्पूर्ण विश्व की माता है। आपके दान का हर रुपया पूर्ण पारदर्शिता के साथ गौ सेवा, चारा, चिकित्सा और आश्रय में लगता है।',
+        floatChat: 'बात करें'
+      },
+      en: {
+        brandName: 'Shri Gau Seva Parivar',
+        navAbout: 'About',
+        navSeva: 'Seva',
+        navDaan: 'Donate',
+        navGallery: 'Gallery',
+        navContact: 'Contact',
+        navChat: 'Chat Now',
+        pill1: 'Gau Seva',
+        pill2: 'Gau Raksha',
+        pill3: 'Gau Samman',
+        heroTitle: 'Serving Gau Mata is True Service to the Divine.',
+        heroSub: 'Daily green fodder, veterinary care, and safe shelter for abandoned, injured, and elderly cows — made possible through your compassion.',
+        hl1: 'Green Fodder',
+        hl2: 'Medical Care',
+        hl3: 'Safe Shelter',
+        ctaDonate: 'Donate for Gau Seva',
+        ctaWhatsapp: 'Chat on WhatsApp',
+        shlokaMeaning: 'Gau Mata is the nurturing mother of the entire universe — serving her brings peace and prosperity to all.',
+        sankalpBadge: 'Compassion & Devotion',
+        sankalpImgCaption: 'Providing love, nourishment, and a dignified shelter to every abandoned cow is our sacred duty.',
+        sankalpEyebrow: 'OUR MISSION & PURPOSE',
+        sankalpTitle: 'Our Sankalp (Resolve)',
+        sankalpP1: 'Shri Gau Seva Parivar is a compassionate family of Gau-sevaks dedicated to rescuing, feeding, and healing abandoned, injured, and elderly cows in need.',
+        sankalpP2: 'Our resolve is that no Gau Mata suffers from hunger, thirst, or lack of medical care. With community support and full transparency, we ensure clean shelter, fresh fodder, and timely treatment.',
+        stat1: 'Cows Cared For Daily',
+        stat2: 'Days Uninterrupted Seva',
+        stat3: 'Transparent Seva Utilization',
+        panchTitle: 'Panch Seva (Five Pillars)',
+        panchSubtitle: 'This family belongs to everyone who holds compassion for Gau Mata. Every small contribution becomes a full day of nourishment and care for a cow.',
+        seva1Title: 'Green Fodder & Nutrition',
+        seva1Desc: 'Daily supply of fresh green fodder, dry husk, jaggery, and nutritious feed to keep every cow healthy and strong.',
+        seva2Title: 'Emergency Medical Treatment',
+        seva2Desc: 'Prompt first-aid, medicines, wound dressing, and veterinary supervision for injured or sick cows.',
+        seva3Title: 'Safe Shelter & Gaushala',
+        seva3Desc: 'Well-ventilated sheds protecting from extreme weather, clean drinking water, and a peaceful natural sanctuary.',
+        seva4Title: 'Elderly & Abandoned Cow Care',
+        seva4Desc: 'Lifelong affection, dignity, and specialized care for elderly cows abandoned after they stop giving milk.',
+        seva5Title: 'Gau Raksha & Community Awareness',
+        seva5Desc: 'Spreading awareness about indigenous cows, Panchagavya, and inspiring youth to join hands in Gau Seva.',
+        sevaBtn: 'Select Seva →',
+        joinVolunteer: 'Become a Volunteer →',
+        daanTitle: 'Contribute to Gau Seva (Daan)',
+        daanSubtitle: 'Choose a Seva and amount, then scan the QR code using any UPI app.',
+        step1Label: '1. Choose Seva Category:',
+        step2Label: '2. Select or Enter Amount (₹):',
+        donorNameLabel: 'Your Auspicious Name (For WhatsApp Acknowledgement - Optional)',
+        payUpiAppBtn: 'Pay Directly via UPI App',
+        confirmWaBtn: 'I Have Donated (Notify on WhatsApp)',
+        galleryTitle: 'Gaushala Glimpses',
+        peaceQuote: '“Peace, Affection, and Seva”',
+        contactTitle: 'Contact Us',
+        contactSub: 'For donations, volunteering, or Gaushala visits — reach out directly via WhatsApp or Email.',
+        formHeading: 'Send a Direct Message',
+        formSub: 'Fill in your details below — your message will open directly on our official WhatsApp.',
+        formName: 'Your Name *',
+        formPhone: 'Mobile Number *',
+        formTopic: 'Select Topic',
+        formMsg: 'Your Message *',
+        formSubmit: 'Send via WhatsApp →',
+        footerDesc: 'Gau Mata is the mother of the universe. Every rupee you donate goes directly towards fodder, medical care, and shelter.',
+        floatChat: 'Chat'
+      }
+    };
+
+    function setLanguage(lang) {
       currentLang = lang;
-      renderAll();
+      document.documentElement.lang = lang;
+
+      const btnHi = document.getElementById('btn-lang-hi');
+      const btnEn = document.getElementById('btn-lang-en');
+
+      if (lang === 'hi') {
+        btnHi.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-maroon-800 text-cream-50 shadow-sm';
+        btnEn.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all text-stone-700 hover:text-maroon-800';
+      } else {
+        btnEn.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-maroon-800 text-cream-50 shadow-sm';
+        btnHi.className = 'px-2.5 py-1 rounded-full text-xs font-bold transition-all text-stone-700 hover:text-maroon-800';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      showToast(lang === 'hi' ? 'भाषा: हिंदी चुनी गई' : 'Language switched to English');
     }
 
-    function selectAmt(amt, btn) {
-      selectedAmount = amt;
-      document.querySelectorAll(".amt-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const isHi = currentLang === "hi";
-      document.getElementById("selectedAmtText").textContent = (isHi ? "चयनित राशि: ₹" : "Selected Amount: ₹") + selectedAmount.toLocaleString("en-IN");
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
     }
 
-    function openLightbox(src, cond, title, desc) {
-      document.getElementById("lbImg").src = src;
-      document.getElementById("lbCond").textContent = cond;
-      document.getElementById("lbTitle").textContent = title;
-      document.getElementById("lbDesc").textContent = desc;
-      document.getElementById("lightbox").classList.add("open");
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', '-translate-y-3');
+      }, 2800);
+    }
+
+    function copyText(text, successMsg) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast(text);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function updateQRCode() {
+      const cfg = window.siteConfig || { upiId: '8306865537@upi', payeeName: 'Shri Gau Seva Parivar', qrMode: 'dynamic', customQrImage: '' };
+      const safeAmt = Math.max(1, parseInt(selectedAmount) || 251);
+      const upiId = cfg.upiId || '8306865537@upi';
+      const payeeName = cfg.payeeName || 'Shri Gau Seva Parivar';
+      const note = `Gau Seva - ${selectedSeva}`;
+
+      const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${safeAmt}&cu=INR&tn=${encodeURIComponent(note)}`;
+      const qrImg = document.getElementById('upi-qr-img');
+      const upiLink = document.getElementById('upi-app-link');
+
+      if (cfg.qrMode === 'custom' && cfg.customQrImage) {
+        qrImg.src = cfg.customQrImage;
+      } else {
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+      }
+
+      if (upiLink) {
+        upiLink.href = upiUri;
+      }
+
+      document.getElementById('qr-selected-seva').textContent = selectedSeva;
+      document.getElementById('qr-selected-amt').textContent = `₹${safeAmt.toLocaleString('en-IN')}`;
+    }
+
+    function selectSevaPreset(sevaName, amount, btnElement) {
+      selectedSeva = sevaName;
+      setAmount(amount);
+
+      if (btnElement) {
+        document.querySelectorAll('.seva-option-btn').forEach(btn => {
+          btn.classList.remove('border-maroon-800', 'bg-maroon-800/5');
+          btn.classList.add('border-cream-300');
+        });
+        btnElement.classList.remove('border-cream-300');
+        btnElement.classList.add('border-maroon-800', 'bg-maroon-800/5');
+      }
+    }
+
+    function setAmount(amount) {
+      selectedAmount = amount;
+      document.getElementById('custom-amount').value = amount;
+
+      document.querySelectorAll('.amt-btn').forEach(btn => {
+        const btnAmt = parseInt(btn.getAttribute('data-amt'));
+        if (btnAmt === amount) {
+          btn.className = 'amt-btn py-2.5 px-2 rounded-xl border-2 border-maroon-800 bg-maroon-800 text-white font-bold text-sm transition-all';
+        } else {
+          btn.className = 'amt-btn py-2.5 px-2 rounded-xl border border-cream-300 font-bold text-sm text-stone-800 hover:border-maroon-800 transition-all';
+        }
+      });
+
+      updateQRCode();
+    }
+
+    function handleCustomAmount(val) {
+      const parsed = parseInt(val);
+      if (!isNaN(parsed) && parsed > 0) {
+        selectedAmount = parsed;
+        document.querySelectorAll('.amt-btn').forEach(btn => {
+          const btnAmt = parseInt(btn.getAttribute('data-amt'));
+          if (btnAmt === parsed) {
+            btn.className = 'amt-btn py-2.5 px-2 rounded-xl border-2 border-maroon-800 bg-maroon-800 text-white font-bold text-sm transition-all';
+          } else {
+            btn.className = 'amt-btn py-2.5 px-2 rounded-xl border border-cream-300 font-bold text-sm text-stone-800 hover:border-maroon-800 transition-all';
+          }
+        });
+        updateQRCode();
+      }
+    }
+
+    function getActiveWaDigits() {
+      const raw = (window.siteConfig && window.siteConfig.whatsappPhone) || '918306865537';
+      const digits = raw.replace(/\D/g, '');
+      return digits.length === 10 ? '91' + digits : digits;
+    }
+
+    function confirmDonationOnWhatsApp() {
+      const donorName = document.getElementById('donor-name').value.trim() || 'गौभक्त';
+      const safeAmt = Math.max(1, parseInt(selectedAmount) || 251);
+      const message = `जय गौमाता! 🙏\nमैंने *श्री गौ सेवा परिवार* में गौ सेवा हेतु सहयोग राशि अर्पित की है:\n\n• *नाम:* ${donorName}\n• *सेवा:* ${selectedSeva}\n• *राशि:* ₹${safeAmt}\n\nकृपया पुष्टि करें।`;
+      const waUrl = `https://wa.me/${getActiveWaDigits()}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function openLightbox(imgSrc, caption) {
+      const modal = document.getElementById('lightbox-modal');
+      const imgEl = document.getElementById('lightbox-img');
+      imgEl.onerror = function() {
+        this.onerror = null;
+        this.src = window.getCowFallbackSVG(caption, '#8B261D');
+      };
+      imgEl.src = imgSrc;
+      document.getElementById('lightbox-caption').textContent = caption;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
-    renderAll();
+    function submitInquiryForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value.trim();
+      const phone = document.getElementById('inq-phone').value.trim();
+      const topic = document.getElementById('inq-topic').value;
+      const msg = document.getElementById('inq-msg').value.trim();
+
+      const fullText = `जय गौमाता! 🙏\n*संपर्क संदेश — श्री गौ सेवा परिवार*\n\n• *नाम:* ${name}\n• *मोबाइल:* ${phone}\n• *विषय:* ${topic}\n• *संदेश:* ${msg}`;
+      const waUrl = `https://wa.me/${getActiveWaDigits()}?text=${encodeURIComponent(fullText)}`;
+      showToast('WhatsApp पर संदेश खोला जा रहा है...');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
   </script>
 </body>
 </html>
