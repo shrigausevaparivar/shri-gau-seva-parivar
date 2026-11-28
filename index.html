@@ -349,9 +349,9 @@
         <div class="lg:col-span-5">
           <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-forest-700 aspect-[4/4.3] group">
             <img
-              src="https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80"
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Gir_cow_01.jpg/800px-Gir_cow_01.jpg"
               alt="गौमाता और बछड़ा हरियाली में"
-              onerror="this.onerror=null; this.src='https://placehold.co/800x860/2D6A4F/FDFBF7?text=%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80+%E0%A4%97%E0%A5%8C+%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE+%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0';"
+              onerror="this.onerror=null; this.src=window.getCowFallbackSVG('हमारा संकल्प • गौ सेवा', '#2D6A4F');"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
@@ -1440,6 +1440,33 @@
   <!-- ========================================================= -->
   <!-- JAVASCRIPT & CLOUD LIVE SYNC READER (PUBLIC SITE)        -->
   <!-- ========================================================= -->
+  <script>
+    // Reliable offline-safe SVG artwork generator for cow/gaushala fallback
+    window.getCowFallbackSVG = function(labelText = 'श्री गौ सेवा परिवार', bgHex = '#8B261D') {
+      const safeLabel = String(labelText || 'गौ सेवा दर्शन').replace(/[<>&'"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 880" width="800" height="880">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bgHex}"/>
+            <stop offset="100%" stop-color="#3D130D"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="50%" cy="35%" r="55%">
+            <stop offset="0%" stop-color="#E09F3E" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#E09F3E" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="880" fill="url(#bgGrad)"/>
+        <rect width="800" height="880" fill="url(#sunGlow)"/>
+        <circle cx="400" cy="340" r="190" fill="none" stroke="#F2E9D8" stroke-width="2" stroke-dasharray="6 8" opacity="0.5"/>
+        <circle cx="400" cy="340" r="145" fill="#FDFBF7" fill-opacity="0.12" stroke="#E09F3E" stroke-width="2"/>
+        <text x="400" y="370" text-anchor="middle" font-family="serif" font-size="115" fill="#E09F3E" font-weight="bold">ॐ</text>
+        <text x="400" y="595" text-anchor="middle" font-family="sans-serif" font-size="34" fill="#FDFBF7" font-weight="bold">${safeLabel}</text>
+        <text x="400" y="645" text-anchor="middle" font-family="serif" font-size="24" fill="#E09F3E">गावो विश्वस्य मातरः • श्री गौ सेवा परिवार</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    };
+  </script>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -1458,30 +1485,30 @@
           id: 'g1',
           tag: '01 • पोषण',
           title: 'प्रातःकालीन हरा चारा सेवा',
-          url: 'https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=900&q=80'
+          url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Gir_cow_01.jpg/800px-Gir_cow_01.jpg'
         },
         {
           id: 'g2',
           tag: '02 • आश्रय',
           title: 'शांत प्राकृतिक वातावरण',
-          url: 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=900&q=80'
+          url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Sahiwal_cow_in_India.jpg/800px-Sahiwal_cow_in_India.jpg'
         },
         {
           id: 'g3',
           tag: '03 • स्नेह',
           title: 'बछड़ों का वात्सल्य व संरक्षण',
-          url: 'https://images.unsplash.com/photo-1596733430284-f7437764b1a9?auto=format&fit=crop&w=900&q=80'
+          url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Calf_in_India.jpg/800px-Calf_in_India.jpg'
         },
         {
           id: 'g4',
           tag: '04 • समर्पण',
           title: 'निरंतर सेवा और करुणा',
-          url: 'https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=900&q=80'
+          url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Cow_female_black_white.jpg/800px-Cow_female_black_white.jpg'
         }
       ]
     };
 
-    const STORAGE_KEY = 'sgsp_admin_settings_v1';
+    const STORAGE_KEY = 'sgsp_site_config_v1';
     window.siteConfig = loadLocalConfig();
 
     let db = null;
@@ -1489,15 +1516,28 @@
     let currentUser = null;
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'shri-gau-seva-parivar';
 
+    function sanitizeGalleryList(list) {
+      if (!Array.isArray(list) || !list.length) return DEFAULT_CONFIG.gallery;
+      return list.map((item, idx) => {
+        const fallbackItem = DEFAULT_CONFIG.gallery[idx % DEFAULT_CONFIG.gallery.length];
+        // Automatically upgrade legacy broken Unsplash URLs to verified Wikimedia URLs
+        const isLegacyUnsplash = typeof item.url === 'string' && item.url.includes('images.unsplash.com');
+        return {
+          ...item,
+          url: (!item.url || isLegacyUnsplash) ? fallbackItem.url : item.url
+        };
+      });
+    }
+
     function loadLocalConfig() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('sgsp_admin_settings_v1');
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
             ...DEFAULT_CONFIG,
             ...parsed,
-            gallery: Array.isArray(parsed.gallery) && parsed.gallery.length ? parsed.gallery : DEFAULT_CONFIG.gallery
+            gallery: sanitizeGalleryList(parsed.gallery)
           };
         }
       } catch (e) {}
@@ -1512,7 +1552,7 @@
 
     // Listen for live updates from admin.html in other tabs via storage event
     window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY) {
+      if (e.key === STORAGE_KEY || e.key === 'sgsp_admin_settings_v1') {
         window.siteConfig = loadLocalConfig();
         applySiteConfigToDOM();
       }
@@ -1543,7 +1583,7 @@
                 window.siteConfig = {
                   ...DEFAULT_CONFIG,
                   ...cloudData,
-                  gallery: Array.isArray(cloudData.gallery) && cloudData.gallery.length ? cloudData.gallery : DEFAULT_CONFIG.gallery
+                  gallery: sanitizeGalleryList(cloudData.gallery)
                 };
                 saveLocalConfig(window.siteConfig);
                 applySiteConfigToDOM();
@@ -1628,14 +1668,19 @@
       const grid = document.getElementById('gallery-grid');
       if (!grid) return;
       const photos = window.siteConfig.gallery || [];
+      const fallbackColors = ['#2D6A4F', '#8B261D', '#B45309', '#5E1812'];
 
-      grid.innerHTML = photos.map((item, idx) => `
-        <div onclick="openLightbox('${item.url.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}')"
+      grid.innerHTML = photos.map((item, idx) => {
+        const bgHex = fallbackColors[idx % fallbackColors.length];
+        const safeTitle = (item.title || 'गौ सेवा दर्शन').replace(/'/g, "\\'");
+        return `
+        <div onclick="openLightbox('${item.url.replace(/'/g, "\\'")}', '${safeTitle}')"
              class="group relative rounded-3xl overflow-hidden aspect-[4/4.5] cursor-pointer shadow-md border border-cream-300 bg-cream-200">
           <img
             src="${item.url}"
             alt="${item.title}"
-            onerror="this.onerror=null; this.src='https://placehold.co/600x680/8B261D/FDFBF7?text=%E0%A4%97%E0%A5%8C+%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE';"
+            loading="lazy"
+            onerror="this.onerror=null; this.src=window.getCowFallbackSVG('${safeTitle}', '${bgHex}');"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-90"></div>
@@ -1644,7 +1689,8 @@
             <h3 class="font-serifHindi text-lg font-bold">${item.title}</h3>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // Apply immediately on page load
@@ -1935,7 +1981,12 @@
 
     function openLightbox(imgSrc, caption) {
       const modal = document.getElementById('lightbox-modal');
-      document.getElementById('lightbox-img').src = imgSrc;
+      const imgEl = document.getElementById('lightbox-img');
+      imgEl.onerror = function() {
+        this.onerror = null;
+        this.src = window.getCowFallbackSVG(caption, '#8B261D');
+      };
+      imgEl.src = imgSrc;
       document.getElementById('lightbox-caption').textContent = caption;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
